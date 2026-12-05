@@ -28,7 +28,7 @@
   #msg.err{color:#ff8a8a}
   #info{width:100%;margin:0;padding:10px 12px;background:#12102a;border:2px solid #2f2b58;line-height:1.2;display:none}
   #info b{color:#ffe066;font-weight:400}
-  #info ul{margin:6px 0 0;padding-left:18px}
+  #info{text-align:center;line-height:1.3}
   .note{color:#8580a8;font-size:17px;text-align:center;margin:0;line-height:1.15}
   [hidden]{display:none !important}
 </style>
@@ -170,6 +170,27 @@ const noteName = m => { const r = Math.round(m); return SOL[((r % 12) + 12) % 12
    Độ sáng của giọng, độ mạnh nhẹ -> bầu trời, tuyết phủ;    độ rung -> cành uốn lượn
    =================================================================================================== */
 const GY = 252, CX = 90, T0 = 1.2, TEND = 6, RC = 72, SPIN = .85;   // RC: số ô quanh thân cây · SPIN: tốc độ xoay (rad/giây)   // mặt đất, trục cây, thời lượng mở đầu và kết
+/* bài thơ ngắn ở màn kết: cây này được tạo ra từ gì. Mỗi dòng chọn theo một nét của giọng hát vừa thu. */
+function poemOf(F, top) {
+  const R = rngOf(F.seed ^ 0x51ed), pick = a => a[Math.floor(R() * a.length)], N = F.notes.length;
+  const l1 = !F.pitched ? pick(["Mọc lên từ một lời thì thầm rất khẽ,", "Hạt mầm là tiếng cười bạn vừa buông,"])
+    : F.med < 52 ? pick(["Mọc lên từ một giọng trầm như bếp lửa,", "Gốc rễ là một giọng ấm như chăn bông,"])
+    : F.med > 64 ? pick(["Mọc lên từ một giọng trong như chuông gió,", "Hạt mầm là một giọng sáng như sao khuya,"])
+    : pick(["Mọc lên từ một giọng dịu như len mới,", "Hạt mầm là một giọng hiền như sương sớm,"]);
+  const l2 = F.range < 2.5 ? "một nốt ngân dài hoá thân cây thẳng tắp,"
+    : F.up > F.dn * 1.4 ? "giai điệu đi lên, cây theo đó vươn cao,"
+    : F.dn > F.up * 1.4 ? "giai điệu rơi nhẹ như tuyết đầu mùa,"
+    : F.range >= 9 ? "nốt trầm làm gốc, nốt cao hoá thành ngọn,"
+    : pick([N + " nốt nhạc xếp thành từng tầng lá,", "mỗi nốt bạn hát là một tầng lá mới,"]);
+  const l3 = F.tempo > 3.3 ? "nhịp hát rộn ràng thắp đèn nhấp nháy,"
+    : F.gap > .42 ? "những quãng lặng hoá khoảng trời giữa tầng,"
+    : F.vib > .25 ? "chút rung trong giọng làm cành khẽ đưa,"
+    : F.dyn > .55 ? "chỗ hát to nở sáng, chỗ khẽ phủ tuyết,"
+    : F.tempo < 1.3 ? "từng hơi ngân dài hoá cành xoè rộng,"
+    : "hơi thở đều tay treo lên từng quả châu,";
+  const l4 = { star: "còn ngôi sao trên đỉnh là điều bạn ước.", flake: "còn bông tuyết trên đỉnh là nốt cao nhất.", heart: "còn trái tim trên đỉnh là của người hát.", moon: "còn vầng trăng trên đỉnh nghe bạn hát xong.", note: "còn nốt nhạc trên đỉnh chờ bạn hát tiếp." }[top];
+  return [l1, l2, l3, l4];
+}
 function makeTree(F) {
   const R = rngOf(F.seed), N = F.notes.length;
   const sp = F.range < 2.5 ? "spire" : F.tempo > 3.3 ? "spiral" : F.gap > .42 ? "slab" : F.med < 50.5 ? "bushy" : (F.bright > .48 || F.med > 66) ? "crystal" : "classic";
@@ -208,7 +229,7 @@ function makeTree(F) {
   const gifts = []; const ng = clamp(Math.round(N / 3), 1, 7); for (let i = 0; i < ng; i++) gifts.push({ x: CX + Math.round((i - (ng - 1) / 2) * 15 + (R() - .5) * 6), w: 8 + Math.floor(R() * 5), h: 6 + Math.floor(R() * 5), c: PCC[F.notes[Math.floor(R() * N)] ? ((Math.round(F.notes[Math.floor(R() * N)].m) % 12) + 12) % 12 : 0], r: PCC[Math.floor(R() * 12)] });
   const stars = []; for (let i = 0; i < 46; i++) stars.push({ x: Math.floor(R() * LW), y: Math.floor(R() * 200), p: R() });
   const hills = []; for (let i = 0; i < LW; i++) hills.push(Math.round(8 + Math.sin(i * .045 + R() * .2 + F.seed % 7) * 6 + Math.sin(i * .11 + (F.seed % 13)) * 3));
-  return { sp, sky, orn, top, H, rows, tc, tg, img, ring, P1, P2, mu: musicPlan(F), orns, lights, gifts, stars, hills, snowy, blink: clamp(F.tempo, .8, 5), pot: F.med > 60 };
+  return { sp, sky, orn, top, H, rows, tc, tg, img, ring, P1, P2, mu: musicPlan(F), poem: poemOf(F, top), orns, lights, gifts, stars, hills, snowy, blink: clamp(F.tempo, .8, 5), pot: F.med > 60 };
 }
 
 /* ===================================================================================================
@@ -217,13 +238,13 @@ function makeTree(F) {
    Hàm scene(t) không giữ trạng thái: cùng t thì cùng hình, nên xem lại và xuất video cho ra đúng một kết quả.
    =================================================================================================== */
 let FE = null, TR = null, NAME = "";
-function drawSky(sk, t, TRx) {
-  const s = SKY[sk]; for (let y = 0; y < GY; y += 4) { const k = y / GY, c = k < .55 ? s.a : k < .82 ? s.b : s.c; px(0, y, LW, 4, c); if (k > .5 && k < .58) for (let i = (y / 4) % 2; i < LW; i += 2) px(i, y, 1, 4, s.b); if (k > .78 && k < .86) for (let i = (y / 4) % 2; i < LW; i += 2) px(i, y, 1, 4, s.c); }
-  if (sk === "aurora") for (let i = 0; i < LW; i += 2) { const h = 22 + Math.sin(i * .07 + t * .6) * 10 + Math.sin(i * .19 - t * .4) * 5; px(i, 40 + Math.sin(i * .05 + t * .3) * 8, 2, h, i % 4 ? "rgba(94,240,192,.22)" : "rgba(160,107,255,.2)"); }
-  if (TRx) for (const st of TRx.stars) { const tw = Math.sin(t * 2 + st.p * 40); if (sk !== "storm" && tw > -.6) px(st.x, st.y, 1, 1, tw > .7 ? "#ffffff" : "#aab4ff"); }
-  if (sk === "night" || sk === "dusk" || sk === "dawn") bmp(BM.moon, 146, 30, "#fff6c9", "#fff", 2);
-  if (TRx) for (let i = 0; i < LW; i++) px(i, GY - TRx.hills[i], 1, TRx.hills[i], sk === "storm" ? "#2c3a52" : "#0d1030");
-  px(0, GY, LW, LH - GY, "#e8f1ff"); px(0, GY, LW, 2, "#ffffff"); for (let i = 0; i < LW; i += 3) if (hash(i, 7) > .5) px(i, GY + 3 + Math.floor(hash(i, 3) * 8), 2, 1, "#c4d6f2");
+function drawSky(sk, t, TRx, pan = 0) {   // pan: nền trượt ngang khi máy quay vòng quanh cây; vẽ rộng hơn khung để lúc lùi máy không hở mép
+  const s = SKY[sk], XL = -40, XW = LW + 80; for (let y = -80; y < GY; y += 4) { const k = y / GY, c = k < .55 ? s.a : k < .82 ? s.b : s.c; px(XL, y, XW, 4, c); if (k > .5 && k < .58) for (let i = XL + (y / 4) % 2; i < XL + XW; i += 2) px(i, y, 1, 4, s.b); if (k > .78 && k < .86) for (let i = XL + (y / 4) % 2; i < XL + XW; i += 2) px(i, y, 1, 4, s.c); }
+  if (sk === "aurora") for (let i = XL; i < XL + XW; i += 2) { const j = i + pan * .3, h = 22 + Math.sin(j * .07 + t * .6) * 10 + Math.sin(j * .19 - t * .4) * 5; px(i, 40 + Math.sin(j * .05 + t * .3) * 8, 2, h, (Math.round(j / 2) & 1) ? "rgba(94,240,192,.22)" : "rgba(160,107,255,.2)"); }
+  if (TRx) for (const st of TRx.stars) { const tw = Math.sin(t * 2 + st.p * 40), X = XL + (((st.x * 1.45 + pan * (.5 + st.p * .5)) % XW) + XW) % XW; if (sk !== "storm" && tw > -.6) px(X, st.y, 1, 1, tw > .7 ? "#ffffff" : "#aab4ff"); }
+  if (sk === "night" || sk === "dusk" || sk === "dawn") bmp(BM.moon, XL + (((186 + pan * .35) % XW) + XW) % XW, 30, "#fff6c9", "#fff", 2);
+  if (TRx) for (let i = XL; i < XL + XW; i++) { const h = TRx.hills[(((i + Math.round(pan)) % LW) + LW) % LW]; px(i, GY - h, 1, h, sk === "storm" ? "#2c3a52" : "#0d1030"); }
+  px(XL, GY, XW, LH - GY + 60, "#e8f1ff"); px(XL, GY, XW, 2, "#ffffff"); for (let i = XL; i < XL + XW; i += 3) if (hash(i, 7) > .5) px(i, GY + 3 + Math.floor(hash(i, 3) * 8), 2, 1, "#c4d6f2");
 }
 function drawSnow(t, amount) { for (let i = 0; i < amount; i++) { const sp = 14 + hash(i, 1) * 22, X = (hash(i, 2) * LW + Math.sin(t * .8 + i) * 6 + LW) % LW, Y = (hash(i, 3) * GY + t * sp) % GY; px(X, Y, hash(i, 4) > .8 ? 2 : 1, 1, "#ffffff"); } }
 function drawStrip(F, tau, showAll) {   // dải "bản nhạc" dưới chân: đường cao độ của giọng, chạy tới đâu cây mọc tới đó
@@ -287,33 +308,47 @@ function scheduleMusic(F, mu, at, bus) {   // at: thời điểm (đồng hồ A
   [0, 7, 12, 16].forEach((dg, i) => bell(end + TEND - .9 + i * .05, 72 + K + dg, .12));
 }
 
+const ease = k => k * k * (3 - 2 * k);
+function rowsAt(T, tau) { let n = 0; while (n < T.H && T.rows[n].t <= tau) n++; return n; }
+/* góc quay quanh cây: nhanh lúc cây đang mọc (máy quay lượn vòng đi lên), chậm dần ở màn kết */
+function spinAt(F, t) { const tb = T0 + F.dur, W1 = 2.1, W2 = .5, td = .9; return W1 * Math.min(t, tb) + (t > tb ? W2 * (t - tb) + (W1 - W2) * td * (1 - Math.exp(-(t - tb) / td)) : 0); }
 function scene(t) {
-  const F = FE, T = TR, tau = clamp(t - T0, 0, F.dur), fin = t - T0 - F.dur, base = GY - 9;
-  drawSky(T.sky, t, T);
+  const F = FE, T = TR, tau = clamp(t - T0, 0, F.dur), fin = t - T0 - F.dur, base = GY - 9, th = spinAt(F, t), n = fin > 0 ? T.H : rowsAt(T, tau);
+  /* MÁY QUAY. Ba vị trí: A toàn cảnh lúc mở · B cận cảnh bám theo ngọn đang mọc, tự đẩy sát khi tán hẹp lại · C lùi ra xa khi cây đã đủ.
+     Điểm (fx, fy) của cảnh được đặt vào điểm (cx, cy) của khung, phóng to z lần. */
+  let ns = 0; for (let k = 0; k < 6; k++) ns += fin > 0 ? T.H : rowsAt(T, tau - k * .12); ns /= 6;   // ngọn cây đã làm mượt, để máy không giật theo từng nốt
+  let wa = 0, wn = 0; for (let y = Math.max(0, Math.floor(ns) - 10); y <= Math.min(T.H - 1, Math.floor(ns)); y++) { wa += T.rows[y].w; wn++; } wa = wn ? wa / wn : 30;
+  const A = { z: 1, fx: CX, fy: GY, cx: 90, cy: GY }, B = { z: clamp(74 / (wa + 10), 1.5, 3), fx: CX + Math.sin(th * .5) * 3, fy: base - ns + 8, cx: 90, cy: 158 }, C = { z: T.H > 160 ? .82 : T.H > 130 ? .9 : .97, fx: CX, fy: GY, cx: 90, cy: 256 };
+  const kin = ease(clamp((t - .2) / (T0 - .2), 0, 1)), kout = ease(clamp(fin / 2, 0, 1)), P = fin > 0 ? B : A, Q = fin > 0 ? C : B, kk = fin > 0 ? kout : kin, cam = {}; for (const key in A) cam[key] = lerp(P[key], Q[key], kk);
+  const w2s = (X, Y) => [(X - cam.fx) * cam.z + cam.cx, (Y - cam.fy) * cam.z + cam.cy];
+  px(0, 0, LW, LH, SKY[T.sky].a); x.save(); x.setTransform(cam.z, 0, 0, cam.z, (cam.cx - cam.fx * cam.z) * S, (cam.cy - cam.fy * cam.z) * S);
+  drawSky(T.sky, t, T, th * 26);
   /* gốc cây, chậu */
   const grow = clamp((t - .3) / .7, 0, 1); px(CX - 3, GY - 9 * grow, 6, 9 * grow, "#6b3d1e"); px(CX - 3, GY - 9 * grow, 2, 9 * grow, "#8a5429"); if (T.pot && grow >= 1) { px(CX - 8, GY - 5, 16, 5, "#b3261e"); px(CX - 9, GY - 6, 18, 2, "#e0463c"); }
   /* tán cây: chỉ hiện các hàng mà giọng hát đã "hát tới" */
-  let n = 0; while (n < T.H && T.rows[n].t <= tau) n++; if (fin > 0) n = T.H;
-  const th = t * SPIN; if (n > 0) { paintTree(T, n, th); x.drawImage(T.tc, 0, T.H - n, LW, n, 0, (base - n) * S, LW * S, n * S); }
-  /* hàng vừa mọc chớp sáng theo màu nốt; hạt sáng bay từ đầu đọc của dải nhạc lên đúng hàng đó */
-  const strip = drawStrip(F, tau, fin > 0);
-  if (fin <= 0 && n > 0 && n < T.H) { const r = T.rows[n - 1], col = PCC[r.pc]; for (let k = 1; k <= 4 && n - k >= 0; k++) { const q = T.rows[n - k]; if (!q.gap && tau - q.t < .16) { x.globalAlpha = .75 - k * .15; px(CX + q.off - q.w, base - (n - k) - 1, q.w * 2 + 1, 1, "#ffffff"); x.globalAlpha = 1; } }
-    if (tau - r.t < .25) for (let k = 0; k < 9; k++) { const u = (t * 2.6 + k / 9) % 1, e = u * u * (3 - 2 * u), X = lerp(strip.hx, CX + r.off + (hash(k, 5) - .5) * r.w * 2, e) + Math.sin(u * 9 + k) * 4 * (1 - u), Y = lerp(strip.Y0, base - n, e); px(X, Y, u > .7 ? 2 : 1, u > .7 ? 2 : 1, k % 3 ? col : "#ffffff"); } }
+  if (n > 0) { paintTree(T, n, th); x.drawImage(T.tc, 0, T.H - n, LW, n, 0, (base - n) * S, LW * S, n * S); }
+  if (fin <= 0 && n > 0 && n < T.H) for (let k = 1; k <= 4 && n - k >= 0; k++) { const q = T.rows[n - k]; if (!q.gap && tau - q.t < .16) { x.globalAlpha = .75 - k * .15; px(CX + q.off - q.w, base - (n - k) - 1, q.w * 2 + 1, 1, "#ffffff"); x.globalAlpha = 1; } }   // hàng vừa mọc chớp sáng
   /* dây đèn và đồ trang trí */
   const lit = fin > .9; if (fin > .3) T.lights.forEach(L => { if (L.k > (fin - .3) * 60 || Math.cos(L.phi + th) < .05) return; const r = T.rows[L.y], on = Math.sin(t * T.blink * 3.2 + L.k * 1.3) > -.2; px(CX + r.off + Math.round(Math.sin(L.phi + th) * r.w * .92), base - L.y - 1, 1, 1, on ? ["#ffe066", "#ff7a7a", "#7ad7ff", "#9dff8a"][L.k % 4] : "#3a3350"); });
   for (const o of T.orns) { if ((o.t > tau && fin <= 0) || Math.cos(o.phi + th) < .1) continue; const r = T.rows[o.y], tw = lit ? .5 + .5 * Math.sin(t * T.blink * 2.4 + o.ph * 6.28) : 0, c = PCC[o.pc], X = CX + r.off + Math.round(Math.sin(o.phi + th) * r.w * .8) - 1, Y = base - o.y - 2, b = BM["o_" + T.orn]; bmp(b, X, Y, c, tw > .6 ? "#ffffff" : "#fff3a8"); if (lit && tw > .82) { px(X + 1, Y - 2, 1, 1, "#fff"); px(X - 2, Y + 1, 1, 1, "#fff"); px(X + 4, Y + 1, 1, 1, "#fff"); } }
-  /* màn kết: đỉnh cây rơi xuống, quà hiện ra, tuyết rơi */
-  if (fin > 0) { const tr = T.rows[T.H - 1], k = clamp(fin / .7, 0, 1), e = 1 - (1 - k) * (1 - k), ty = lerp(-12, base - T.H - 7, e), tx = CX + tr.off - 3, glow = .5 + .5 * Math.sin(t * 5);
+  /* màn kết: đỉnh cây rơi xuống, quà hiện ra */
+  if (fin > 0) { const tr = T.rows[T.H - 1], k = clamp(fin / .7, 0, 1), e = 1 - (1 - k) * (1 - k), ty = lerp(base - T.H - 60, base - T.H - 7, e), tx = CX + tr.off - 3, glow = .5 + .5 * Math.sin(t * 5);
     bmp(BM[T.top], tx, ty, "#ffe066", "#fff"); if (k >= 1) { const L = 3 + Math.round(glow * 3); px(tx + 3, ty - 2 - L, 1, L, "#fff3a8"); px(tx - 2 - L, ty + 3, L, 1, "#fff3a8"); px(tx + 9, ty + 3, L, 1, "#fff3a8"); }
-    if (fin > .6 && fin < 1.1) { x.globalAlpha = (1.1 - fin) * 1.6; px(0, 0, LW, LH, "#ffffff"); x.globalAlpha = 1; }
-    T.gifts.forEach((gf, i) => { const a = clamp((fin - 1.1 - i * .12) / .25, 0, 1); if (a <= 0) return; const h = Math.round(gf.h * a), X = gf.x - (gf.w >> 1) + (gf.x > CX ? 8 : -8); px(X, GY - h, gf.w, h, gf.c); px(X + (gf.w >> 1) - 1, GY - h, 2, h, gf.r); if (a >= 1) { px(X, GY - h + (h >> 1) - 1, gf.w, 1, gf.r); px(X + (gf.w >> 1) - 2, GY - h - 2, 4, 2, gf.r); } }); }
-  drawSnow(t, fin > 0 ? (T.sky === "storm" ? 90 : 55) : T.sky === "storm" ? 40 : 14);
+    T.gifts.forEach((gf, i) => { const a = clamp((fin - 1.3 - i * .12) / .25, 0, 1); if (a <= 0) return; const h = Math.round(gf.h * a), X = gf.x - (gf.w >> 1) + (gf.x > CX ? 8 : -8); px(X, GY - h, gf.w, h, gf.c); px(X + (gf.w >> 1) - 1, GY - h, 2, h, gf.r); if (a >= 1) { px(X, GY - h + (h >> 1) - 1, gf.w, 1, gf.r); px(X + (gf.w >> 1) - 2, GY - h - 2, 4, 2, gf.r); } }); }
   fxStars(F, T, t, tau, fin, n, base, th);
+  x.restore();
+  /* ---- lớp phủ trên khung hình (không chịu ảnh hưởng của máy quay) ---- */
+  drawSnow(t, fin > 0 ? (T.sky === "storm" ? 90 : 55) : T.sky === "storm" ? 40 : 16);
+  if (fin > .6 && fin < 1.1) { x.globalAlpha = (1.1 - fin) * 1.6; px(0, 0, LW, LH, "#ffffff"); x.globalAlpha = 1; }
+  const bar = kin * (1 - kout); if (bar > 0) { px(0, 0, LW, Math.round(17 * bar), "#05040d"); px(0, LH - Math.round(58 * bar), LW, Math.round(58 * bar), "#05040d"); }   // hai dải đen kiểu phim lúc cận cảnh
+  const strip = drawStrip(F, tau, fin > 0);
+  if (fin <= 0 && n > 0 && n < T.H) { const r = T.rows[n - 1], col = PCC[r.pc], [RX, RY] = w2s(CX + r.off, base - n);   // hạt sáng bay từ đầu đọc của dải nhạc lên đúng hàng vừa mọc
+    if (tau - r.t < .25) for (let k = 0; k < 9; k++) { const u = (t * 2.6 + k / 9) % 1, e = u * u * (3 - 2 * u), X = lerp(strip.hx, RX + (hash(k, 5) - .5) * r.w * 2 * cam.z, e) + Math.sin(u * 9 + k) * 4 * (1 - u), Y = lerp(strip.Y0, RY, e); px(X, Y, u > .7 ? 2 : 1, u > .7 ? 2 : 1, k % 3 ? col : "#ffffff"); } }
   /* chữ */
-  if (fin <= 0) { txt("XMAS SONG TREE", CX, 6, 16, "#ffe066", "center", "#b3261e");
-    if (t < T0) txt("Nghe giọng hát này mọc thành cây…", CX, 24, 10, "#eae7f7");
-    else { let cn = null; for (const q of F.notes) if (tau >= q.t0 && tau <= q.t1 + .05) cn = q; if (cn) { const pc = ((Math.round(cn.m) % 12) + 12) % 12; txt("♪ " + (F.pitched ? noteName(cn.m) : "âm"), CX, 24, 12, PCC[pc]); } else txt("…", CX, 24, 12, "#6f6a99"); } }
-  else { const a = clamp((fin - 1) / .5, 0, 1); x.globalAlpha = a; txt(NAME ? "CÂY CỦA " + NAME.toUpperCase() : "CÂY CỦA BẠN", CX, 5, 15, "#ffe066", "center", "#b3261e"); txt(SPECIES[T.sp] + " · tông " + (F.pitched ? SOL[F.pc] : "tự do"), CX, 21, 10, "#eae7f7"); txt(F.notes.length + " nốt · quãng " + (F.pitched ? F.range.toFixed(0) + " cung" : "tự do") + " · " + SKY[T.sky].n, CX, 31, 9, "#a9e6ff"); x.globalAlpha = 1; }
+  if (fin <= 0) { if (kin < 1) { x.globalAlpha = 1 - kin; txt("XMAS SONG TREE", CX, 6, 16, "#ffe066", "center", "#b3261e"); txt("Nghe giọng hát này mọc thành cây…", CX, 24, 10, "#eae7f7"); x.globalAlpha = 1; }
+    if (t >= T0) { let cn = null; for (const q of F.notes) if (tau >= q.t0 && tau <= q.t1 + .05) cn = q; if (cn) txt("♪ " + (F.pitched ? noteName(cn.m) : "♪"), CX, 3, 11, PCC[((Math.round(cn.m) % 12) + 12) % 12]); } }
+  else { const a = clamp((fin - 1.7) / .6, 0, 1); x.globalAlpha = a; txt(NAME ? "CÂY CỦA " + NAME.toUpperCase() : "CÂY CỦA BẠN", CX, 4, 15, "#ffe066", "center", "#b3261e"); x.globalAlpha = 1;
+    T.poem.forEach((ln, i) => { x.globalAlpha = clamp((fin - 2.1 - i * .45) / .5, 0, 1); txt(ln, CX, 21 + i * 10, 9, i === T.poem.length - 1 ? "#ffe9a8" : "#eae7f7"); }); x.globalAlpha = 1; }
   txt("vmltestlab.netlify.app/XmasSongTree", CX, 312, 7, "#5b5788", "center", null);
 }
 /* ngôi sao bốn cánh nhấp nháy: k là độ lớn 0..1 */
@@ -384,17 +419,7 @@ function stopPlay() { if (playSrc) { try { playSrc.onended = null; playSrc.stop(
 function play(dest) {   // giọng hát + nhạc phối -> nén nhẹ -> loa (và đường thu video nếu có)
   stopPlay(); const out = AC.createGain(), comp = AC.createDynamicsCompressor(), vg = AC.createGain(), mg = AC.createGain(); let pk = .001; const cd = ABUF.getChannelData(0); for (let i = 0; i < cd.length; i += 7) { const v = Math.abs(cd[i]); if (v > pk) pk = v; } vg.gain.value = clamp(.75 / pk, .5, 8); mg.gain.value = MUSIC ? 1 : 0;   // đưa giọng về cùng một mức to, rồi mới trộn nhạc vg.connect(comp); mg.connect(comp); comp.connect(out); out.connect(AC.destination); if (dest) out.connect(dest);
   const src = AC.createBufferSource(); src.buffer = ABUF; src.connect(vg); playT0 = AC.currentTime + .08; src.start(playT0 + T0, 0, FE.dur); if (MUSIC) scheduleMusic(FE, TR.mu, playT0 + T0, mg); playSrc = src; playBus = out; }
-function describe() { const F = FE, T = TR, li = (a, b) => `<li><b>${a}</b> → ${b}</li>`;
-  $("info").style.display = "block"; $("info").innerHTML = `<b>Giọng của bạn đã tạo ra cây này như thế nào</b><ul>` +
-    li(F.pitched ? `Nốt hát nhiều nhất: ${SOL[F.pc]}` : "Không rõ cao độ", "màu lá") +
-    li(F.pitched ? `Tông giọng quanh ${noteName(F.med)}` : "Âm sắc", F.med < 52 ? "cây rộng, tán xoè" : F.med > 62 ? "cây thon, cao" : "cây cân đối") +
-    li(`Quãng giọng ${F.range.toFixed(0)} cung`, `cây cao ${T.H} điểm ảnh`) +
-    li(`${F.notes.length} nốt, ${F.tempo.toFixed(1)} nốt mỗi giây`, `loài ${SPECIES[T.sp]}, treo ${ORN[T.orn]}, đèn nháy theo nhịp`) +
-    li("Từng nốt của giai điệu", "một lớp cành: nốt cao thì cành dài, nốt ngân lâu thì lớp dày") +
-    li(`Giọng ${F.bright > .55 ? "sáng" : F.bright < .35 ? "ấm, trầm" : "trung tính"}, ${F.dyn > .55 ? "lúc mạnh lúc nhẹ" : "đều hơi"}`, `bầu trời ${SKY[T.sky].n}${T.snowy ? ", tuyết phủ cành" : ""}`) +
-    li(`Độ rung giọng ${F.vib.toFixed(2)} cung`, F.vib > .25 ? "cành uốn lượn" : "cành thẳng") +
-    li(`Nốt cao nhất ${F.pitched ? noteName(F.hi) : ""}`, `đỉnh cây là ${TOP[T.top]}`) +
-    li(`Nhạc phối tự động`, `giọng ${SOL[T.mu.key]} trưởng, ${Math.round(60 / T.mu.beat)} nhịp mỗi phút; mỗi nốt bạn hát kéo theo một tiếng chuông`) + `</ul>`; }
+function describe() { $("info").style.display = "block"; $("info").innerHTML = `<b>${NAME ? "Cây của " + NAME : "Cây của bạn"}</b><br>` + TR.poem.join("<br>"); }
 /* xuất video: quay lại chính khung vẽ (30 hình/giây) cùng tiếng hát, theo thời gian thật */
 async function exportVideo() {
   if (exporting || !FE) return; if (!cv.captureStream || !window.MediaRecorder) return say("Trình duyệt này chưa quay được video từ trang. Bạn dùng Lưu ảnh, hoặc mở bằng Chrome.", true);
@@ -418,7 +443,7 @@ $("bMusic").onclick = () => { if (exporting) return; MUSIC = !MUSIC; $("bMusic")
 $("name").oninput = () => { NAME = $("name").value.trim(); };
 show("idle"); loop();
 /* cửa thử nghiệm: nạp thẳng mẫu âm thanh thay cho micro (dùng khi kiểm thử tự động) */
-window.__xst = { analyze, makeTree, fromSamples(samples, sr) { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); ABUF = AC.createBuffer(1, samples.length, sr); ABUF.getChannelData(0).set(samples); build(); return FE && { sp: TR.sp, sky: TR.sky, orn: TR.orn, top: TR.top, H: TR.H, pc: FE.pc, notes: FE.notes.length, med: +FE.med.toFixed(1), range: +FE.range.toFixed(1), tempo: +FE.tempo.toFixed(2), bright: +FE.bright.toFixed(2), gap: +FE.gap.toFixed(2), vib: +FE.vib.toFixed(2), dyn: +FE.dyn.toFixed(2), pitched: FE.pitched, seed: FE.seed, key: TR.mu.key, bpm: Math.round(60 / TR.mu.beat), chords: TR.mu.chords.join("") }; }, seek(t) { stopPlay(); playT0 = AC.currentTime - t; }, exportVideo, get state() { return { mode, exporting, dl: !$("dl").hidden, msg: $("msg").textContent }; } };
+window.__xst = { analyze, makeTree, fromSamples(samples, sr) { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); ABUF = AC.createBuffer(1, samples.length, sr); ABUF.getChannelData(0).set(samples); build(); return FE && { sp: TR.sp, sky: TR.sky, orn: TR.orn, top: TR.top, H: TR.H, pc: FE.pc, notes: FE.notes.length, med: +FE.med.toFixed(1), range: +FE.range.toFixed(1), tempo: +FE.tempo.toFixed(2), bright: +FE.bright.toFixed(2), gap: +FE.gap.toFixed(2), vib: +FE.vib.toFixed(2), dyn: +FE.dyn.toFixed(2), pitched: FE.pitched, seed: FE.seed, key: TR.mu.key, bpm: Math.round(60 / TR.mu.beat), chords: TR.mu.chords.join(""), poem: TR.poem.join(" / ") }; }, seek(t) { stopPlay(); playT0 = AC.currentTime - t; }, exportVideo, get state() { return { mode, exporting, dl: !$("dl").hidden, msg: $("msg").textContent }; } };
 </script>
 </body>
 </html>
