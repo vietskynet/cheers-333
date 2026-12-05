@@ -14,4 +14,4 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    Permissions-Policy = "camera=(self)"
+    Permissions-Policy = "camera=(self), microphone=(self)"
