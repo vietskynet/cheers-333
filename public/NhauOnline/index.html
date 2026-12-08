@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Đầu Đường Xó Chợ – nhậu online</title>
+<meta name="description" content="Quán nhậu lề đường hạng thương gia. Kéo ghế, kêu món, ăn cho lẹ, cuối buổi bốc thăm xem ai bao. Bàn tối đa 12 người.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#e7c27a;--gold2:#b98b3e;--ink:#0d0a08;--panel:#17110d;--line:#3a2c1c;--txt:#f3eadb;--dim:#a8957a;--red:#c8402f;--bg:none;--chars:none;--food:none}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:var(--ink);color:var(--txt);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:15px;-webkit-tap-highlight-color:transparent}
+  button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+  .app{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:0}
+  @media(min-width:900px){.app{grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);gap:18px;padding:14px}}
+
+  /* ---- cảnh quán: ảnh nền + bảng hiệu neon ---- */
+  .scene{position:relative;aspect-ratio:16/8.4;background:#120c08 var(--bg) center 38%/cover no-repeat;overflow:hidden}
+  @media(min-width:900px){.scene{border:1px solid var(--line);border-bottom:0}}
+  .scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,10,8,0) 55%,var(--ink) 100%)}
+  /* khung neon trống trong ảnh nằm ở khoảng 46–84% ngang, 2–22% dọc: chữ bảng hiệu đặt đúng vào đó */
+  .sign{position:absolute;left:46.5%;width:37.5%;top:3%;height:19%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:1;line-height:1}
+  .sign b{font-family:"Playfair Display",serif;font-weight:800;font-size:clamp(11px,2.9vw,26px);letter-spacing:.06em;color:#ffe9b8;text-shadow:0 0 6px #ffb84a,0 0 18px #ff8a1f;animation:neon 3.5s infinite}
+  .sign i{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(7px,1.35vw,12px);color:#f6d79a;margin-top:.3em;opacity:.9}
+  @media(min-width:900px){.sign b{font-size:clamp(14px,1.75vw,24px)}.sign i{font-size:clamp(8px,.85vw,12px)}}
+  @keyframes neon{0%,100%{opacity:1}92%{opacity:1}93%{opacity:.55}94%{opacity:1}96%{opacity:.7}97%{opacity:1}}
+  .roomtag{position:absolute;left:10px;bottom:10px;z-index:2;font-size:12px;color:var(--dim);background:rgba(13,10,8,.7);border:1px solid var(--line);padding:4px 9px;border-radius:99px}
+  .roomtag b{color:var(--gold);font-weight:500}
+
+  /* ---- bàn nhậu: mặt bàn sơn mài viền vàng, 12 ghế xếp vòng ---- */
+  .tablewrap{position:relative;aspect-ratio:1/1.02;margin:-9% auto 0;width:min(100%,560px);z-index:2}
+  .table{position:absolute;left:17%;right:17%;top:16%;bottom:16%;border-radius:46%/50%;background:radial-gradient(ellipse at 35% 28%,#4a2c1a 0%,#2a170d 55%,#170d07 100%);border:3px solid var(--gold2);box-shadow:0 0 0 6px #120b07,0 0 0 7px #5d4424,0 22px 40px rgba(0,0,0,.7),inset 0 0 40px rgba(0,0,0,.6)}
+  .table::before{content:"";position:absolute;inset:7px;border-radius:inherit;border:1px solid rgba(231,194,122,.28)}
+  .dishes{position:absolute;inset:14% 9%;display:grid;grid-template-columns:repeat(3,1fr);gap:4% 3%;align-content:center;justify-items:center}
+  .dishes.many{grid-template-columns:repeat(4,1fr)}
+  .plate{position:relative;width:100%;aspect-ratio:1;border-radius:50%;padding:0;background:#17100b var(--food) 0 0/400% 400% no-repeat;box-shadow:0 4px 10px rgba(0,0,0,.6);transition:transform .08s}
+  .plate:active{transform:scale(.9)}
+  .plate::after{content:"";position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.08) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px))}
+  .plate em{position:absolute;right:-4%;bottom:-4%;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--red);color:#fff;font-style:normal;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #17100b}
+  .plate.done{filter:grayscale(1) brightness(.5)}.plate.done em{background:#3d6b3a}
+  .empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--dim);font-size:13px;padding:0 14%;line-height:1.35}
+  .empty b{font-family:"Playfair Display",serif;font-style:italic;color:var(--gold);font-size:17px;font-weight:600;margin-bottom:4px}
+  .seat{position:absolute;width:17%;aspect-ratio:1;transform:translate(-50%,-50%);padding:0;display:block}
+  .seat .av{position:absolute;inset:0;border-radius:50%;background:#10282c var(--chars) 0 0/400% 300% no-repeat;border:2px solid var(--gold2);box-shadow:0 4px 12px rgba(0,0,0,.7)}
+  .seat.free .av{background:rgba(23,17,13,.85);border:2px dashed #6b5231;display:flex;align-items:center;justify-content:center;color:#8a6d42;font-size:22px}
+  .seat.free.can .av{border-color:var(--gold);color:var(--gold);animation:pick 1.4s infinite}
+  @keyframes pick{50%{box-shadow:0 0 0 6px rgba(231,194,122,.18)}}
+  .seat.me .av{border-color:#fff3cf;box-shadow:0 0 0 3px var(--gold),0 0 18px rgba(231,194,122,.7)}
+  .seat span{position:absolute;left:50%;top:100%;transform:translate(-50%,2px);white-space:nowrap;font-size:11px;font-weight:500;background:rgba(13,10,8,.82);padding:1px 7px;border-radius:99px;border:1px solid var(--line);max-width:160%;overflow:hidden;text-overflow:ellipsis}
+  .seat.me span{color:var(--gold);border-color:var(--gold2)}
+  .pop{position:absolute;pointer-events:none;font-weight:700;color:#fff3cf;text-shadow:0 2px 4px #000;animation:pop .7s ease-out forwards;z-index:5;font-size:14px}
+  @keyframes pop{to{transform:translateY(-34px);opacity:0}}
+
+  /* ---- thanh hành động ---- */
+  .bar{display:flex;gap:8px;align-items:stretch;padding:10px 12px 4px}
+  .btn{padding:11px 14px;border-radius:10px;font-weight:700;border:1px solid var(--gold2);color:var(--gold);background:linear-gradient(180deg,#241a12,#17110d)}
+  .btn.gold{background:linear-gradient(180deg,#f1d08e,#c89a48);color:#1c1208;border-color:#f6dfae}
+  .btn:disabled{opacity:.4}
+  .btn.dzo{flex:1;font-family:"Playfair Display",serif;font-size:19px;letter-spacing:.05em}
+  .total{flex:1.2;display:flex;flex-direction:column;justify-content:center;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+  .total small{color:var(--dim);font-size:11px}.total b{font-family:"Playfair Display",serif;font-size:19px;color:var(--gold)}
+  #hint{margin:6px 12px 0;text-align:center;color:var(--gold);font-size:13px;min-height:18px}
+
+  /* ---- bảng bên: thực đơn và hoá đơn ---- */
+  .side{padding:8px 12px 30px}
+  @media(min-width:900px){.side{padding:0;position:sticky;top:14px;align-self:start;max-height:calc(100vh - 28px);overflow:auto;border:1px solid var(--line);background:var(--panel);border-radius:14px}}
+  .tabs{display:flex;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--ink);z-index:3}
+  @media(min-width:900px){.tabs{background:var(--panel)}}
+  .tabs button{flex:1;padding:13px 6px 11px;font-family:"Playfair Display",serif;font-size:17px;color:var(--dim);border-bottom:2px solid transparent}
+  .tabs button.on{color:var(--gold);border-color:var(--gold)}
+  .pane{padding:10px 0}@media(min-width:900px){.pane{padding:10px 14px 16px}}
+  .mi{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(58,44,28,.6)}
+  .mi i{width:54px;height:54px;border-radius:50%;background:#17100b var(--food) 0 0/400% 400% no-repeat;border:1px solid var(--gold2)}
+  .mi b{display:block;font-weight:500}.mi small{color:var(--dim)}
+  .mi .btn{padding:8px 12px;font-size:14px}
+  .bill{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  .bill td{padding:7px 0;border-bottom:1px dashed rgba(58,44,28,.9)}.bill td:last-child{text-align:right}.bill small{color:var(--dim)}
+  .sum{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0 2px;font-family:"Playfair Display",serif;font-size:21px;color:var(--gold)}
+  .split{color:var(--dim);font-size:13px;display:flex;justify-content:space-between}
+  h4{font-family:"Playfair Display",serif;font-style:italic;font-weight:600;color:var(--gold);margin:18px 0 6px;font-size:16px}
+  .rank{display:flex;align-items:center;gap:8px;padding:4px 0}.rank i{width:26px;height:26px;border-radius:50%;background:#10282c var(--chars) 0 0/400% 300% no-repeat;border:1px solid var(--gold2);flex:none}.rank span{flex:1}.rank b{color:var(--gold);font-weight:500}
+  .foot{color:#7d6c55;font-size:12px;text-align:center;line-height:1.5;margin:18px 0 0}
+  .foot a{color:var(--dim)}
+
+  /* ---- hộp thoại ---- */
+  .modal{position:fixed;inset:0;background:rgba(6,4,3,.82);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20;backdrop-filter:blur(3px)}
+  .card{width:min(440px,100%);max-height:94vh;overflow:auto;background:linear-gradient(180deg,#1f1610,#130d09);border:1px solid var(--gold2);border-radius:16px;padding:20px 18px;box-shadow:0 30px 80px #000;text-align:center}
+  .card h2{font-family:"Playfair Display",serif;font-weight:800;color:var(--gold);margin:0 0 2px;font-size:25px;letter-spacing:.03em}
+  .card p{margin:4px 0 12px;color:var(--dim);line-height:1.45}
+  .card input{width:100%;font:inherit;font-size:17px;text-align:center;padding:11px;border-radius:10px;border:1px solid var(--line);background:#0d0a08;color:var(--txt)}
+  .card input:focus{outline:none;border-color:var(--gold)}
+  .chars{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0 6px}
+  .chars button{aspect-ratio:1;border-radius:50%;padding:0;background:#10282c var(--chars) 0 0/400% 300% no-repeat;border:2px solid #4a3a25;opacity:.72}
+  .chars button.on{border-color:#fff3cf;opacity:1;box-shadow:0 0 0 3px var(--gold)}
+  #chName{color:var(--gold);font-family:"Playfair Display",serif;font-style:italic;min-height:22px;margin-bottom:12px}
+  .card .btn{width:100%;font-size:17px;padding:13px}
+  .big{font-family:"Playfair Display",serif;font-weight:800;font-size:38px;color:var(--gold);margin:8px 0}
+  #cheer{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;z-index:30;background:radial-gradient(circle,rgba(231,194,122,.22),rgba(6,4,3,0) 60%)}
+  #cheer b{font-family:"Playfair Display",serif;font-weight:800;font-size:clamp(46px,16vw,120px);color:#ffe9b8;text-shadow:0 0 14px #ffb84a,0 0 44px #ff8a1f;animation:dzo .5s cubic-bezier(.2,1.6,.4,1)}
+  #cheer span{color:var(--txt);font-size:16px;margin-top:6px;text-shadow:0 2px 6px #000}
+  @keyframes dzo{from{transform:scale(.2) rotate(-8deg);opacity:0}}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="app">
+  <section>
+    <div class="scene">
+      <div class="sign"><b>ĐẦU ĐƯỜNG XÓ CHỢ</b><i>quán lề đường · hạng thương gia</i></div>
+      <div class="roomtag">Bàn <b id="roomName">chính</b> · <span id="count">0</span>/12 ghế</div>
+    </div>
+    <div class="tablewrap" id="tw">
+      <div class="table"><div class="dishes" id="dishes"></div><div class="empty" id="empty"></div></div>
+    </div>
+    <p id="hint"></p>
+    <div class="bar">
+      <button class="btn gold dzo" id="bDzo">DZÔ! 🍻</button>
+      <div class="total"><small>Tổng bill của bàn</small><b id="total">0 đ</b></div>
+    </div>
+    <div class="bar" style="padding-top:6px">
+      <button class="btn" id="bLeave" style="flex:1">Đứng dậy</button>
+      <button class="btn" id="bMe" style="flex:1">Đổi tên / nhân vật</button>
+      <button class="btn" id="bInvite" style="flex:1">Mời bạn</button>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="tabs"><button id="tMenu" class="on">Thực đơn</button><button id="tBill">Hoá đơn</button></div>
+    <div class="pane" id="pMenu"></div>
+    <div class="pane" id="pBill" hidden></div>
+    <p class="foot">Trò chơi cho vui: tiền, bia và mồi đều là ảo.<br>Đã uống rượu bia thì không lái xe.<br><a href="#" id="newRoom">Mở một bàn riêng</a> · <a href="./">Về bàn chính</a></p>
+  </aside>
+</div>
+
+<div class="modal" id="mJoin" hidden><div class="card">
+  <h2>ĐẦU ĐƯỜNG XÓ CHỢ</h2>
+  <p>Quán lề đường, phục vụ hạng thương gia.<br>Cho quán xin tên và chọn một gương mặt.</p>
+  <input id="name" maxlength="14" placeholder="Tên của bạn" autocomplete="off">
+  <div class="chars" id="chars"></div>
+  <div id="chName"></div>
+  <button class="btn gold" id="bJoin">Vào quán</button>
+</div></div>
+<div class="modal" id="mPay" hidden><div class="card">
+  <h2>TÍNH TIỀN</h2><p id="payLine"></p><div class="big" id="payTotal"></div><p id="payWho"></p>
+  <button class="btn gold" id="bPayOk">Kêu tiếp tăng hai</button>
+</div></div>
+<div id="cheer" hidden><b>DZÔ!</b><span id="cheerBy"></span></div>
+
+<script>
+"use strict";
+/* ===================================================================================================
+   NHẬU ONLINE – quán "Đầu Đường Xó Chợ"
+   Một bàn tối đa 12 ghế. Trạng thái bàn (ai ngồi đâu, món nào còn bao nhiêu miếng, bill) nằm trên máy chủ: POST /api/nhau.
+   Máy khách gọi "sync" đều đặn (2 giây, vắng thì 4 giây) để báo còn ngồi, gửi số miếng vừa ăn và nhận trạng thái mới.
+   Ăn thì trừ ngay trên máy mình cho mượt, số miếng dồn lại gửi ở lần sync kế.
+   =================================================================================================== */
+const $ = id => document.getElementById(id);
+const CDN = "https://d2ol7oe51mr4n9.cloudfront.net/user_2vybgglAYZMtuRPV18Aqg7zS5iW/";
+const ART = { bg: ["bg.webp", "973c96b4-2f5f-4db7-80ad-03dac543e3da.webp"], chars: ["chars.webp", "8b750f73-54b6-42c0-bcde-8d7c3b8e856c.webp"], food: ["food.webp", "25043857-dbb2-458a-9c05-c73ba0c39c91.webp"] };
+for (const k in ART) { const im = new Image(), use = u => document.documentElement.style.setProperty("--" + k, `url("${u}")`); im.onload = () => use(im.src); im.onerror = () => { if (!im.src.startsWith(CDN)) im.src = CDN + ART[k][1]; }; im.src = ART[k][0]; }   // ảnh trong site, thiếu thì lấy từ kho Higgsfield
+
+/* thực đơn: thứ tự trùng với ô trong ảnh food.webp (4×4). Giá và số miếng thật do máy chủ quyết định, bảng này chỉ để hiển thị. */
+const MENU = [["biathap", "Tháp bia tươi", 180, 12, "ly"], ["biaxo", "Xô bia ướp đá", 120, 8, "chai"], ["khomuc", "Khô mực nướng", 150, 6], ["dauphong", "Đậu phộng rang muối", 30, 5],
+  ["goixoai", "Gỏi xoài khô cá sặc", 95, 6], ["ochuong", "Ốc hương rang muối ớt", 165, 8], ["ngheu", "Nghêu hấp sả", 85, 8], ["changa", "Chân gà nướng muối ớt", 110, 6],
+  ["bolalot", "Bò nướng lá lốt", 125, 6], ["lauthai", "Lẩu Thái hải sản", 320, 14], ["tomnuong", "Tôm nướng muối ớt", 190, 6], ["mixao", "Mì xào hải sản", 115, 8],
+  ["trungcut", "Trứng cút xào me", 65, 8], ["nemchua", "Nem chua rán", 75, 6], ["raumuong", "Rau muống xào tỏi", 55, 5], ["traicay", "Trái cây dĩa", 70, 6]];
+const MI = Object.fromEntries(MENU.map((m, i) => [m[0], i]));
+const CHARS = ["Anh Ba khăn vắt vai", "Cô Út sành điệu", "Anh văn phòng", "Ngoại nón lá", "Anh shipper", "Bé tai nghe", "Chú Tư sơ mi hoa", "Chị Đại", "Thằng tóc vàng", "Ông giáo", "Chị bếp", "Anh bóng đá"];
+const money = k => (k * 1000).toLocaleString("vi-VN") + " đ";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const posChar = i => `background-position:${(i % 4) * 33.333}% ${Math.floor(i / 4) * 50}%`, posFood = i => `background-position:${(i % 4) * 33.333}% ${Math.floor(i / 4) * 33.333}%`;
+
+/* người chơi: mã ngẫu nhiên lưu trên máy (không có đăng nhập), tên và nhân vật đã chọn */
+const LS = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+let PID = LS.get("nhau-pid"); if (!/^[a-z0-9-]{8,40}$/i.test(PID || "")) { PID = "p-" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); LS.set("nhau-pid", PID); }
+const ROOM = (new URLSearchParams(location.search).get("ban") || "chinh").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 12) || "chinh";
+let me = { name: LS.get("nhau-name") || "", ch: Math.min(11, Math.max(0, parseInt(LS.get("nhau-ch") || "-1", 10))) };
+let ST = { seats: [], dishes: [], total: 0, room: null }, pending = {}, wantSeat = -1, mySeat = -1, lastCheer = null, lastPay = null, busy = false, lastChange = Date.now(), lastSig = "", timer = 0, tab = "menu";
+
+/* ---------- gọi máy chủ ---------- */
+async function api(act, extra = {}) {
+  try { const r = await fetch("/api/nhau", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ room: ROOM, pid: PID, act, ...extra }) }); const j = await r.json(); if (!j.ok) { hint(j.error || "Quán đang trục trặc, thử lại sau nhé."); return null; } return j; }
+  catch (e) { hint("Mất kết nối với quán. Đang thử lại…"); return null; }
+}
+async function sync(act = "sync", extra = {}) {
+  if (busy && act === "sync") return; busy = true;
+  const sent = pending; pending = {}; if (Object.keys(sent).length) extra.eat = sent;
+  const j = await api(act, extra); busy = false;
+  if (!j) { for (const k in sent) pending[k] = (pending[k] || 0) + sent[k]; return; }   // gửi hỏng: giữ lại số miếng để gửi lần sau
+  apply(j); if (j.note) hint(j.note);
+}
+function apply(j) {
+  const sig = JSON.stringify([j.seats, j.dishes, j.room]); if (sig !== lastSig) { lastSig = sig; lastChange = Date.now(); }
+  const mine = j.seats.find(s => s.me); const had = mySeat; mySeat = mine ? mine.seat : -1;
+  if (had >= 0 && mySeat < 0 && wantSeat >= 0) { const w = wantSeat; wantSeat = -1; if (!j.seats.some(s => s.seat === w)) { sync("sit", { seat: w, name: me.name, ch: me.ch }); wantSeat = w; } else hint("Bạn rời bàn hơi lâu nên ghế đã có người khác ngồi. Chọn ghế trống nhé."); }   // mất ghế vì im lặng (khoá máy, chuyển tab): tự ngồi lại nếu ghế còn trống
+  for (const d of j.dishes) if (pending[d.id]) d.left = Math.max(0, d.left - pending[d.id]);   // trừ luôn số miếng mình vừa ăn mà chưa kịp gửi
+  ST = j;
+  if (j.room) { if (lastCheer !== null && j.room.cheer_n > lastCheer) cheerFx(j.room.cheer_by); lastCheer = j.room.cheer_n; if (lastPay !== null && j.room.pay_n > lastPay) payFx(j.room); lastPay = j.room.pay_n; }
+  render();
+}
+function loop() { clearTimeout(timer); const idle = Date.now() - lastChange > 30000 && !Object.keys(pending).length; timer = setTimeout(async () => { if (!document.hidden) await sync(); loop(); }, idle ? 4000 : 2000); }
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { lastChange = Date.now(); sync(); } });
+
+/* ---------- vẽ ---------- */
+let hintT = 0; function hint(s) { $("hint").textContent = s; clearTimeout(hintT); if (s) hintT = setTimeout(() => { $("hint").textContent = defaultHint(); }, 4000); }
+const defaultHint = () => mySeat < 0 ? (ST.seats.length >= 12 ? "Bàn đủ 12 người rồi. Bạn có thể mở một bàn riêng ở cuối trang." : "Chạm một ghế trống (dấu +) để ngồi vào bàn.") : ST.dishes.some(d => d.left > 0) ? "Chạm thật nhanh vào dĩa để ăn. Ai ăn nhiều nhất là Vua Mồi." : "Bàn trống trơn. Kêu món ở Thực đơn đi nào.";
+function render() {
+  const tw = $("tw"); tw.querySelectorAll(".seat").forEach(e => e.remove());
+  const by = Object.fromEntries(ST.seats.map(s => [s.seat, s]));
+  for (let i = 0; i < 12; i++) { const a = (-90 + i * 30) * Math.PI / 180, s = by[i], b = document.createElement("button"); b.className = "seat " + (s ? (s.me ? "me" : "") : "free" + (mySeat < 0 ? " can" : "")); b.style.left = 50 + Math.cos(a) * 41.5 + "%"; b.style.top = 50 + Math.sin(a) * 42 + "%";
+    b.innerHTML = s ? `<div class="av" style="${posChar(s.ch)}"></div><span>${esc(s.name)}</span>` : `<div class="av">+</div>`; if (!s) b.onclick = () => sit(i); tw.appendChild(b); }
+  $("count").textContent = ST.seats.length;
+  const open = ST.dishes.filter(d => d.left > 0), box = $("dishes"); box.className = "dishes" + (open.length > 6 ? " many" : "");
+  box.innerHTML = open.map(d => `<button class="plate" data-id="${d.id}" style="${posFood(MI[d.dish] ?? 0)};--p:${d.left / d.bites * 100}" title="${esc(MENU[MI[d.dish]]?.[1] || d.dish)} – ${esc(d.by)} kêu"><em>${d.left}</em></button>`).join("");
+  box.querySelectorAll(".plate").forEach(p => p.onclick = ev => eat(+p.dataset.id, ev));
+  $("empty").innerHTML = open.length ? "" : ST.dishes.length ? "<b>Sạch bàn!</b>Kêu thêm, hoặc qua Hoá đơn tính tiền." : "<b>Bàn còn trống</b>Mời bạn kêu món đầu tiên.";
+  $("total").textContent = money(ST.total); $("bDzo").disabled = mySeat < 0; $("bLeave").disabled = mySeat < 0;
+  if (!$("hint").textContent || !hintT) $("hint").textContent = defaultHint();
+  if (tab === "bill") renderBill(); else renderMenuState();
+}
+function renderMenu() { $("pMenu").innerHTML = MENU.map((m, i) => `<div class="mi"><i style="${posFood(i)}"></i><div><b>${m[1]}</b><small>${money(m[2])} · ${m[3]} ${m[4] || "miếng"}</small></div><button class="btn" data-d="${m[0]}">Kêu</button></div>`).join("");
+  $("pMenu").querySelectorAll("button").forEach(b => b.onclick = () => order(b.dataset.d)); }
+function renderMenuState() { $("pMenu").querySelectorAll("button").forEach(b => b.disabled = mySeat < 0); }
+function renderBill() {
+  const g = {}; for (const d of ST.dishes) { const k = d.dish; g[k] = g[k] || { n: 0, sum: 0 }; g[k].n++; g[k].sum += d.price; }
+  const rows = Object.entries(g).map(([k, v]) => `<tr><td>${MENU[MI[k]]?.[1] || k} <small>× ${v.n}</small></td><td>${money(v.sum)}</td></tr>`).join("");
+  const n = Math.max(1, ST.seats.length), left = ST.dishes.filter(d => d.left > 0).length, rank = [...ST.seats].sort((a, b) => b.eaten - a.eaten);
+  $("pBill").innerHTML = (rows ? `<table class="bill">${rows}</table>` : `<p style="color:var(--dim);text-align:center;margin:18px 0">Chưa kêu gì nên chưa có gì để tính.</p>`) +
+    `<div class="sum"><span>Tổng cộng</span><span>${money(ST.total)}</span></div><div class="split"><span>Chia đều ${n} người</span><span>${money(Math.ceil(ST.total / n))} / người</span></div>` +
+    `<div class="bar" style="padding:14px 0 0"><button class="btn gold" id="bPay" style="flex:1" ${mySeat < 0 || !ST.total || left ? "disabled" : ""}>${left ? "Còn " + left + " món chưa ăn hết" : "Tính tiền – bốc thăm người bao"}</button></div>` +
+    (rank.length ? `<h4>Bảng Vua Mồi</h4>` + rank.map((s, i) => `<div class="rank"><i style="${posChar(s.ch)}"></i><span>${i === 0 && s.eaten ? "👑 " : ""}${esc(s.name)}</span><b>${s.eaten} miếng</b></div>`).join("") : "");
+  const bp = $("bPay"); if (bp) bp.onclick = () => sync("pay");
+}
+
+/* ---------- hành động ---------- */
+function sit(i) { if (!me.name || me.ch < 0) { wantSeat = i; return openJoin(); } wantSeat = i; sync("sit", { seat: i, name: me.name, ch: me.ch }); }
+function order(d) { if (mySeat < 0) return hint("Ngồi vào bàn rồi mới kêu món được nhé."); sync("order", { dish: d }); hint("Đã kêu: " + MENU[MI[d]][1] + ". Bếp ra món liền!"); }
+function eat(id, ev) {
+  if (mySeat < 0) return hint("Ngồi vào bàn rồi hãy gắp nhé.");
+  const d = ST.dishes.find(q => q.id === id); if (!d || d.left <= 0) return; d.left--; pending[id] = (pending[id] || 0) + 1; lastChange = Date.now();
+  const meSeat = ST.seats.find(s => s.me); if (meSeat) meSeat.eaten++;
+  const p = ev.currentTarget, r = p.getBoundingClientRect(), w = $("tw").getBoundingClientRect(), f = document.createElement("div"), drink = d.dish.startsWith("bia"); f.className = "pop"; f.textContent = drink ? "ực!" : ["măm", "ngon!", "+1", "nhoàm"][Math.floor(Math.random() * 4)]; f.style.left = r.left - w.left + r.width / 2 - 14 + "px"; f.style.top = r.top - w.top - 4 + "px"; $("tw").appendChild(f); setTimeout(() => f.remove(), 700);
+  p.style.setProperty("--p", d.left / d.bites * 100); p.querySelector("em").textContent = d.left;
+  if (d.left === 0) { hint("Sạch dĩa " + (MENU[MI[d.dish]]?.[1] || "") + "!"); render(); if (Object.keys(pending).length) sync(); }
+}
+function cheerFx(by) { const c = $("cheer"); $("cheerBy").textContent = by ? by + " hô: một, hai, ba…" : ""; c.hidden = false; c.querySelector("b").style.animation = "none"; void c.offsetWidth; c.querySelector("b").style.animation = ""; if (navigator.vibrate) navigator.vibrate([60, 40, 120]); clearTimeout(cheerFx.t); cheerFx.t = setTimeout(() => c.hidden = true, 1500); }
+function payFx(r) { $("payLine").textContent = "Bàn vừa tính tiền (tiền ảo thôi)."; $("payTotal").textContent = money(r.pay_total); $("payWho").innerHTML = "Bốc thăm rồi: hôm nay <b style='color:var(--gold)'>" + esc(r.pay_payer) + "</b> bao cả bàn! 🎉"; $("mPay").hidden = false; }
+
+/* ---------- vào quán: tên + nhân vật ---------- */
+function openJoin() { $("name").value = me.name; $("chars").innerHTML = CHARS.map((c, i) => `<button data-i="${i}" class="${i === me.ch ? "on" : ""}" style="${posChar(i)}" title="${c}"></button>`).join(""); $("chName").textContent = me.ch >= 0 ? CHARS[me.ch] : "Chọn một gương mặt";
+  $("chars").querySelectorAll("button").forEach(b => b.onclick = () => { me.ch = +b.dataset.i; $("chars").querySelectorAll("button").forEach(q => q.classList.toggle("on", q === b)); $("chName").textContent = CHARS[me.ch]; }); $("mJoin").hidden = false; }
+$("bJoin").onclick = () => { const n = $("name").value.trim().slice(0, 14); if (!n) return $("name").focus(); if (me.ch < 0) return $("chName").textContent = "Chọn một gương mặt đã nào"; me.name = n; LS.set("nhau-name", n); LS.set("nhau-ch", me.ch); $("mJoin").hidden = true;
+  if (mySeat >= 0) sync("sit", { seat: mySeat, name: me.name, ch: me.ch }); else if (wantSeat >= 0) sit(wantSeat); else hint(defaultHint()); };
+$("bMe").onclick = openJoin; $("bLeave").onclick = () => { wantSeat = -1; sync("leave"); }; $("bDzo").onclick = () => sync("cheer"); $("bPayOk").onclick = () => { $("mPay").hidden = true; };
+$("tMenu").onclick = () => setTab("menu"); $("tBill").onclick = () => setTab("bill");
+function setTab(t) { tab = t; $("tMenu").classList.toggle("on", t === "menu"); $("tBill").classList.toggle("on", t === "bill"); $("pMenu").hidden = t !== "menu"; $("pBill").hidden = t !== "bill"; render(); }
+$("bInvite").onclick = async () => { const u = location.origin + location.pathname + (ROOM === "chinh" ? "" : "?ban=" + ROOM), t = "Ra Đầu Đường Xó Chợ làm vài ly online nè: "; try { if (navigator.share) await navigator.share({ title: "Đầu Đường Xó Chợ", text: t, url: u }); else { await navigator.clipboard.writeText(t + u); hint("Đã chép link mời. Dán gửi bạn nhậu nhé."); } } catch (e) {} };
+$("newRoom").onclick = ev => { ev.preventDefault(); location.href = location.pathname + "?ban=" + Math.random().toString(36).slice(2, 7); };
+
+$("roomName").textContent = ROOM === "chinh" ? "chính" : ROOM; renderMenu(); render(); if (!me.name || me.ch < 0) openJoin();
+sync().then(loop);
+window.__nhau = { get st() { return ST; }, get seat() { return mySeat; }, sync, PID };
+</script>
+</body>
+</html>
