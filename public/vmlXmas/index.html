@@ -17,7 +17,7 @@
   #title { left: 0; right: 0; top: 3.6vh; text-align: center; font-family: "Playfair Display", Georgia, serif; font-weight: 500; font-size: 4.4vh; letter-spacing: .04em; color: #fff7e6; text-shadow: 0 0 2.4vh rgba(255, 220, 160, .35); pointer-events: none; }
   #title i { display: block; font-size: 1.6vh; font-style: normal; letter-spacing: .5em; color: #9fb2d8; margin-top: .6vh; font-family: "Be Vietnam Pro", Arial, sans-serif; }
   #thanks { left: 18vw; right: 18vw; bottom: 3.2vh; text-align: center; font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: 2.1vh; line-height: 1.45; color: #e9dcc0; text-shadow: 0 0 1.2vh #050816; pointer-events: none; }
-  #qrbox { right: 1.2vw; bottom: 2.2vh; text-align: center; }
+  #qrbox { left: 1.2vw; bottom: 2.2vh; text-align: center; }
   #qr { background: #fff; padding: .7vh; border-radius: .8vh; display: block; }
   #qr canvas { display: block; width: 100%; height: 100%; }
   #bQr { opacity: 0; -webkit-transition: opacity .6s; transition: opacity .6s; } #bQr.show { opacity: 1; }
@@ -28,7 +28,7 @@
   #btns.show { opacity: 1; }
   .b { display: inline-block; margin-left: .5vw; padding: .9vh 1.1vw; font: inherit; font-size: 1.45vh; color: #dfe6ff; background: rgba(20, 26, 54, .72); border: .15vh solid rgba(160, 180, 230, .35); border-radius: 3vh; cursor: pointer; outline: none; }
   .b:focus, .b:hover { border-color: #ffe0a0; color: #fff7e6; background: rgba(60, 50, 30, .8); }
-  #net { left: 3.2vw; bottom: 3vh; font-size: 1.3vh; color: #9fb2d8; display: none; }
+  #net { right: 2.6vw; bottom: 3vh; font-size: 1.3vh; color: #9fb2d8; display: none; }
   #toast { left: 50%; top: 13vh; margin-left: -20vw; width: 40vw; text-align: center; font-size: 1.6vh; color: #dfe6ff; display: none; }
   .layer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 5; background: rgba(4, 7, 20, .9); display: none; text-align: center; }
   #bigqr .wrap { position: absolute; left: 50%; top: 50%; width: 56vh; margin: -36vh 0 0 -28vh; }
@@ -47,8 +47,8 @@
     #logo { height: 4.6vw; left: 5vw; top: 2.4vh; } #logo span { font-size: 1.3vw; margin-top: .6vw; }
     #title { top: 8vh; font-size: 6.4vw; } #title i { font-size: 2vw; }
     #ctrl { right: 5vw; top: 2.4vh; } #count { font-size: 3.2vw; } #count small { font-size: 1.5vw; } .b { font-size: 2vw; padding: 1vw 2vw; }
-    #thanks { left: 5vw; right: 30vw; bottom: 3vh; font-size: 2.9vw; text-align: left; }
-    #qrbox { right: 2.4vw; bottom: 2.4vh; }
+    #thanks { left: 30vw; right: 5vw; bottom: 3vh; font-size: 2.9vw; text-align: right; }
+    #qrbox { left: 2.4vw; bottom: 2.4vh; }
   }
   .hint { position: absolute; left: 0; right: 0; bottom: 9vh; font-size: 1.5vh; color: #9fb2d8; }
 </style>
