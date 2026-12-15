@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sing Your Xmas Tree · VML Việt Nam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Be+Vietnam+Pro:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* Màn TV. Chỉ dùng CSS cơ bản để trình duyệt Smart TV đời cũ vẫn hiểu. */
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #050816; color: #eef2ff; font-family: "Be Vietnam Pro", Arial, sans-serif; cursor: default; }
+  #cv { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+  .ui { position: absolute; z-index: 2; }
+  #logo { left: 3.2vw; top: 3.2vh; height: 6.2vh; }
+  #logo img { height: 100%; display: block; }
+  #logo span { display: block; font-size: 1.15vh; letter-spacing: .55em; color: #cfd7ee; margin-top: .7vh; padding-left: .2em; }
+  #title { left: 0; right: 0; top: 3.6vh; text-align: center; font-family: "Playfair Display", Georgia, serif; font-weight: 500; font-size: 4.4vh; letter-spacing: .04em; color: #fff7e6; text-shadow: 0 0 2.4vh rgba(255, 220, 160, .35); pointer-events: none; }
+  #title i { display: block; font-size: 1.6vh; font-style: normal; letter-spacing: .5em; color: #9fb2d8; margin-top: .6vh; font-family: "Be Vietnam Pro", Arial, sans-serif; }
+  #thanks { left: 18vw; right: 18vw; bottom: 3.2vh; text-align: center; font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: 2.1vh; line-height: 1.45; color: #e9dcc0; text-shadow: 0 0 1.2vh #050816; pointer-events: none; }
+  #qrbox { right: 2.6vw; bottom: 2.6vh; text-align: center; }
+  #qr { background: #fff; padding: .7vh; border-radius: .8vh; display: block; }
+  #qr canvas { display: block; width: 100%; height: 100%; }
+  #qrbox small { display: block; font-size: 1.25vh; color: #cfd7ee; margin-top: .6vh; letter-spacing: .06em; }
+  #ctrl { right: 2.6vw; top: 3.2vh; text-align: right; }
+  #count { font-family: "Playfair Display", Georgia, serif; font-size: 2.2vh; color: #fff7e6; }
+  #count small { display: block; font-family: "Be Vietnam Pro", Arial, sans-serif; font-size: 1.2vh; color: #9fb2d8; letter-spacing: .12em; margin-top: .2vh; }
+  #btns { margin-top: 1.2vh; opacity: 0; -webkit-transition: opacity .6s; transition: opacity .6s; }
+  #btns.show { opacity: 1; }
+  .b { display: inline-block; margin-left: .5vw; padding: .9vh 1.1vw; font: inherit; font-size: 1.45vh; color: #dfe6ff; background: rgba(20, 26, 54, .72); border: .15vh solid rgba(160, 180, 230, .35); border-radius: 3vh; cursor: pointer; outline: none; }
+  .b:focus, .b:hover { border-color: #ffe0a0; color: #fff7e6; background: rgba(60, 50, 30, .8); }
+  #net { left: 3.2vw; bottom: 3vh; font-size: 1.3vh; color: #9fb2d8; display: none; }
+  #toast { left: 50%; top: 13vh; margin-left: -20vw; width: 40vw; text-align: center; font-size: 1.6vh; color: #dfe6ff; display: none; }
+  .layer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 5; background: rgba(4, 7, 20, .9); display: none; text-align: center; }
+  #bigqr .wrap { position: absolute; left: 50%; top: 50%; width: 56vh; margin: -36vh 0 0 -28vh; }
+  #bigqr .code { background: #fff; padding: 2.4vh; border-radius: 2vh; width: 51.2vh; height: 51.2vh; }
+  #bigqr .code canvas { width: 100%; height: 100%; display: block; }
+  #bigqr p { font-size: 2.6vh; margin: 2.4vh 0 1vh; font-family: "Playfair Display", Georgia, serif; }
+  #bigqr small { font-size: 1.7vh; color: #9fb2d8; }
+  #gal .head { padding: 4vh 0 2vh; font-family: "Playfair Display", Georgia, serif; font-size: 3.4vh; }
+  #gal .list { position: absolute; left: 6vw; right: 6vw; top: 12vh; bottom: 12vh; overflow: auto; text-align: left; }
+  #gal .it { display: inline-block; width: 17vw; margin: 0 1.2vw 1.2vh 0; padding: 1.1vh 1vw; font: inherit; font-size: 1.7vh; text-align: left; color: #eef2ff; background: rgba(20, 26, 54, .8); border: .15vh solid rgba(160, 180, 230, .25); border-radius: 1vh; cursor: pointer; outline: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  #gal .it b { color: #ffe0a0; font-weight: 500; margin-right: .6vw; }
+  #gal .it:focus, #gal .it:hover { border-color: #ffe0a0; }
+  #gal .foot { position: absolute; left: 0; right: 0; bottom: 3vh; }
+  /* TV đặt dọc: cỡ chữ theo chiều ngang, lời cảm ơn nằm bên trái, tránh mã QR */
+  @media (orientation: portrait) {
+    #logo { height: 4.6vw; left: 5vw; top: 2.4vh; } #logo span { font-size: 1.3vw; margin-top: .6vw; }
+    #title { top: 8vh; font-size: 6.4vw; } #title i { font-size: 2vw; }
+    #ctrl { right: 5vw; top: 2.4vh; } #count { font-size: 3.2vw; } #count small { font-size: 1.5vw; } .b { font-size: 2vw; padding: 1vw 2vw; }
+    #thanks { left: 5vw; right: 30vw; bottom: 3vh; font-size: 2.9vw; text-align: left; }
+    #qrbox { right: 5vw; bottom: 3vh; } #qrbox small { font-size: 1.8vw; }
+  }
+  .hint { position: absolute; left: 0; right: 0; bottom: 9vh; font-size: 1.5vh; color: #9fb2d8; }
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div class="ui" id="logo"></div>
+<div class="ui" id="title">Sing Your Xmas Tree<i>GIÁNG SINH 2026</i></div>
+<div class="ui" id="ctrl">
+  <div id="count">0 cây<small>ĐÃ ĐƯỢC THẮP SÁNG</small></div>
+  <div id="btns">
+    <button class="b" id="bPlay" tabindex="1">Dừng trôi</button><button class="b" id="bMusic" tabindex="2">Bật nhạc</button><button class="b" id="bNext" tabindex="3">Cây tiếp</button><button class="b" id="bGal" tabindex="4">Bộ sưu tập</button><button class="b" id="bFull" tabindex="5">Toàn màn hình</button>
+  </div>
+</div>
+<div class="ui" id="thanks"></div>
+<div class="ui" id="qrbox"><div id="qr"></div><small>Quét để góp giọng</small><button class="b" id="bQr" tabindex="6" style="margin:.8vh 0 0">Phóng to mã</button></div>
+<div class="ui" id="net">Đang kết nối lại…</div>
+<div class="ui" id="toast"></div>
+<div class="layer" id="bigqr"><div class="wrap"><div class="code" id="qrBig"></div><p>Quét mã, nhập tên và hát một câu</p><small id="qrUrl"></small><br><button class="b" id="bQrClose" style="margin-top:2.4vh">Đóng</button></div></div>
+<div class="layer" id="gal"><div class="head">Bộ sưu tập cây</div><div class="list" id="galList"></div><div class="foot"><button class="b" id="bGalMore">Xem cây cũ hơn</button><button class="b" id="bGalClose">Đóng</button></div></div>
+
+<script src="js/qrcode.js"></script>
+<script src="js/core.js"></script>
+<script>
+/* ===================================================================================================
+   MÀN TV. JavaScript đời cũ (ES5) vì trình duyệt của Smart TV không phải Chrome hay Safari bản mới:
+   không dùng fetch, Promise, let/const, hàm mũi tên, chuỗi `…`. Gọi máy chủ bằng XMLHttpRequest.
+
+   Nhịp chạy: một vòng vẽ duy nhất (requestAnimationFrame, có dự phòng setTimeout) + một luồng hỏi máy chủ 2,5 giây/lần.
+   Hàng cây: các ô cách nhau SP điểm ảnh, trôi sang phải theo thời gian thực. Ô k hiện cây ROW[(base − k) mod n].
+   Cây mới: nhận từ máy chủ → xếp hàng theo sequence → dựng hình sẵn → màn giới thiệu ~9 giây → chèn vào hàng ở ô giữa.
+   =================================================================================================== */
+(function () {
+  "use strict";
+  var C = XT.CONFIG, $ = function (id) { return document.getElementById(id); };
+  var cv = $("cv"), x = cv.getContext("2d");
+  var Q = (function () { var m = /[?&]q=(\d)/.exec(location.search); return m ? +m[1] : -1; })();          // ?q=0/1/2 ép mức chất lượng
+  var CALM = /[?&]calm=1/.test(location.search) || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var now = function () { return window.performance && performance.now ? performance.now() / 1000 : new Date().getTime() / 1000; };
+  var raf = window.requestAnimationFrame || window.webkitRequestAnimationFrame || function (f) { return setTimeout(function () { f(); }, 33); };
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  var sstore = { get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };
+
+  /* ---------- ảnh: nền (Higgsfield), logo và biểu tượng VML (nếu đã có trong thư mục assets) ---------- */
+  var CDN = "https://d2ol7oe51mr4n9.cloudfront.net/user_2vybgglAYZMtuRPV18Aqg7zS5iW/";
+  function loadImg(src, alt, cb) { var im = new Image(); im.onload = function () { cb(im); }; im.onerror = function () { if (alt) loadImg(alt, null, cb); else cb(null); }; im.src = src; }
+  var BG = { land: null, port: null }, SNOWIMG = null;
+  loadImg("assets/bg-land.jpg", CDN + "3d526c20-4f8d-41ce-8da2-054fd7331e04.jpg", function (im) { BG.land = im; });
+  loadImg("assets/bg-port.jpg", CDN + "1f63ebf9-36ae-4dc4-b12a-0bc1c913fbd4.jpg", function (im) { BG.port = im; });
+  /* đổi ảnh logo thành một màu trắng, nền trong suốt. dark = true: logo đen trên nền trắng; false: trắng trên nền đen */
+  function whiten(im, dark) { var c = document.createElement("canvas"); c.width = im.naturalWidth || im.width; c.height = im.naturalHeight || im.height; var g = c.getContext("2d"); g.drawImage(im, 0, 0);
+    try { var d = g.getImageData(0, 0, c.width, c.height), p = d.data; for (var i = 0; i < p.length; i += 4) { var l = (p[i] * 0.3 + p[i + 1] * 0.59 + p[i + 2] * 0.11), a = dark ? 255 - l : l; p[i] = p[i + 1] = p[i + 2] = 255; p[i + 3] = Math.round(a * p[i + 3] / 255); } g.putImageData(d, 0, 0); } catch (e) { return null; } return c; }
+  loadImg(C.logoWordmark, null, function (im) { if (!im) return; var c = whiten(im, true); if (!c) return; var box = $("logo"), img = new Image(); img.src = c.toDataURL(); box.appendChild(img); var s = document.createElement("span"); s.appendChild(document.createTextNode("VIỆT NAM")); box.appendChild(s); });
+  loadImg(C.logoSymbol, null, function (im) { if (im) SNOWIMG = whiten(im, false); });
+
+  /* ---------- chữ cố định, QR ---------- */
+  $("thanks").appendChild(document.createTextNode(C.thanks[0])); $("thanks").appendChild(document.createElement("br")); $("thanks").appendChild(document.createTextNode(C.thanks[1]));
+  var SING = location.protocol + "//" + location.host + C.singPath;
+  function qrInto(el) { el.innerHTML = ""; try { var q = qrcode(0, "M"); q.addData(SING); q.make(); var n = q.getModuleCount(), c = document.createElement("canvas"), s = Math.max(4, Math.floor(512 / n)); c.width = c.height = n * s; var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.fillStyle = "#0b1030";
+    for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect(k * s, r * s, s, s); el.appendChild(c); } catch (e) { el.appendChild(document.createTextNode(SING)); } }
+  qrInto($("qr")); qrInto($("qrBig")); $("qrUrl").appendChild(document.createTextNode(SING));
+
+  /* ---------- dữ liệu: hàng cây, cây mẫu, hàng đợi ---------- */
+  var TOTAL = 0, CURSOR = 0, ROW = [], MESH = {}, MESH_KEYS = [], QUEUE = [], SHOWN = {}, OLDEST = 0, base = 0, off = 0;
+  try { SHOWN = JSON.parse(sstore.get("xt-shown") || "{}") || {}; } catch (e) { SHOWN = {}; }
+  var SAMPLES = []; (function () { for (var i = 0; i < 6; i++) SAMPLES.push({ id: "mau" + i, sample: true, displayName: "Mẫu", wishText: "Cây mẫu: hát một câu để thắp cây của bạn.", recipe: XT.sampleRecipe(101 + i * 17) }); })();
+  function realCount() { var n = 0; for (var i = 0; i < ROW.length; i++) if (!ROW[i].sample) n++; return n; }
+  function fillSamples() { var real = [], i; for (i = 0; i < ROW.length; i++) if (!ROW[i].sample) real.push(ROW[i]); var need = Math.max(0, 6 - real.length); for (i = 0; i < need; i++) real.splice(Math.floor((i + 1) * real.length / (need + 1)) + i, 0, SAMPLES[i]); ROW = real; }   // ít cây thật thì xen cây mẫu cho hàng đầy đặn
+  function mesh(t) { var k = t.id; if (MESH[k]) return MESH[k]; var m = null; try { m = XT.build(t.recipe); } catch (e) { if (window.console) console.log("cây lỗi", k, e); m = null; }   // recipe hỏng: bỏ riêng cây đó, TV vẫn chạy
+    MESH[k] = m || "bad"; MESH_KEYS.push(k); if (MESH_KEYS.length > 24) { var old = MESH_KEYS.shift(); delete MESH[old]; } return MESH[k]; }
+  function setCount() { var el = $("count"); el.innerHTML = ""; el.appendChild(document.createTextNode(TOTAL + " cây")); var s = document.createElement("small"); s.appendChild(document.createTextNode(TOTAL ? "ĐÃ ĐƯỢC THẮP SÁNG" : "HÃY LÀ NGƯỜI ĐẦU TIÊN")); el.appendChild(s); }
+
+  /* ---------- gọi máy chủ ---------- */
+  function get(path, ok, fail) { var r = new XMLHttpRequest(); r.open("GET", C.api + path, true); r.timeout = 12000;
+    r.onreadystatechange = function () { if (r.readyState !== 4) return; var j = null; try { j = JSON.parse(r.responseText); } catch (e) {} if (r.status === 200 && j && j.ok) ok(j); else fail(); };
+    r.ontimeout = function () {}; try { r.send(); } catch (e) { fail(); } }
+  var failN = 0, polling = false, pollT = 0;
+  function netState(bad) { $("net").style.display = bad ? "block" : "none"; }
+  function snapshot() {
+    get("/forest", function (j) { TOTAL = j.total; setCount(); OLDEST = j.nextCursor; var i;
+      for (i = 0; i < j.trees.length; i++) ROW.push(j.trees[i]); ROW.reverse(); fillSamples();   // mới nhất đứng trước, đi vào từ mép trái
+      var saved = +(store.get("xt-cursor-" + C.eventId) || 0);
+      CURSOR = saved > 0 && saved < j.watermark && j.watermark - saved <= 40 ? saved : j.watermark;   // tải lại trang: lấy bù các cây bị lỡ, nhưng không diễn lại cả khu rừng
+      if (CURSOR < j.watermark) { var keep = []; for (i = 0; i < ROW.length; i++) if (ROW[i].sample || ROW[i].sequence <= CURSOR) keep.push(ROW[i]); ROW = keep; fillSamples(); }
+      failN = 0; netState(false); schedule(300);
+    }, function () { failN++; netState(true); setTimeout(snapshot, Math.min(20000, 2000 * failN)); });
+  }
+  function poll() {
+    if (polling) return; polling = true;
+    get("/forest?after=" + CURSOR, function (j) { polling = false; failN = 0; netState(false); TOTAL = j.total; setCount();
+      for (var i = 0; i < j.trees.length; i++) { var t = j.trees[i]; if (t.sequence > CURSOR) CURSOR = t.sequence; if (!SHOWN[t.id] && !inQueue(t.id)) QUEUE.push(t); }   // không thêm trùng khi máy chủ trả lại cây đã nhận
+      QUEUE.sort(function (a, b) { return a.sequence - b.sequence; }); store.set("xt-cursor-" + C.eventId, String(CURSOR));
+      schedule(j.hasMore ? 50 : C.pollMs);
+    }, function () { polling = false; failN++; netState(failN > 1); schedule(Math.min(20000, C.pollMs * Math.pow(2, Math.min(failN, 3)))); });
+  }
+  function inQueue(id) { for (var i = 0; i < QUEUE.length; i++) if (QUEUE[i].id === id) return true; return INTRO && INTRO.tree.id === id; }
+  function schedule(ms) { clearTimeout(pollT); pollT = setTimeout(function () { if (!document.hidden) poll(); else schedule(C.pollMs); }, ms); }
+
+  /* ---------- bố cục theo khung màn hình ---------- */
+  var W = 0, H = 0, PR = 1, L = {}, scale = 1;
+  function layout() {
+    var cw = window.innerWidth || document.documentElement.clientWidth, ch = window.innerHeight || document.documentElement.clientHeight;
+    var cap = Math.min(1, 1920 / Math.max(cw, ch)) * scale; PR = cap; W = Math.round(cw * cap); H = Math.round(ch * cap); cv.width = W; cv.height = H;   // không vẽ nội bộ ở 4K: tối đa 1920 điểm ảnh cạnh dài
+    var port = ch > cw; L.port = port; L.ground = H * (port ? 0.71 : 0.645); L.sp = port ? W / 1.55 : W / 3.05; L.cx = W / 2;
+    L.sc = Math.min((L.ground - H * (port ? 0.17 : 0.16)) / 1.3, L.sp * (port ? 0.95 : 1.15));   // điểm ảnh cho 1 H: cây cao nhất (1,15 H + đỉnh) vẫn nằm dưới vùng tiêu đề
+    L.fName = Math.round(H * (port ? 0.024 : 0.034)); L.fWish = Math.round(H * (port ? 0.0165 : 0.021)); L.qr = Math.round(Math.min(cw * 0.085, ch * 0.16));
+    var q = $("qr"); q.style.width = q.style.height = L.qr + "px";
+  }
+  window.onresize = layout;
+
+  /* ---------- chữ dưới cây ---------- */
+  function wrap(str, maxW, font) { x.font = font; var words = String(str).split(" "), lines = [], cur = ""; for (var i = 0; i < words.length; i++) { var t = cur ? cur + " " + words[i] : words[i]; if (x.measureText(t).width > maxW && cur) { lines.push(cur); cur = words[i]; } else cur = t; } if (cur) lines.push(cur); return lines; }
+  var WRAP = {};
+  function caption(t, cx, y, maxW, a, big) {
+    if (a <= 0.02) return; var k = big ? 1.45 : 1, fN = Math.round(L.fName * k), fW = Math.round(L.fWish * k), name = t.sample ? "Mẫu" : t.displayName;
+    var nf = "500 " + fN + "px 'Playfair Display', Georgia, serif", wf = "300 " + fW + "px 'Be Vietnam Pro', Arial, sans-serif";
+    x.font = nf; while (x.measureText(name).width > maxW && fN > 10) { fN--; nf = "500 " + fN + "px 'Playfair Display', Georgia, serif"; x.font = nf; }   // tên dài: co chữ, không tràn
+    x.textAlign = "center"; x.textBaseline = "top"; x.globalAlpha = a; x.fillStyle = "rgba(5,8,22,.55)"; x.fillText(name, cx + 1, y + 2); x.fillStyle = t.sample ? "#b9c6e6" : "#fff4dc"; x.fillText(name, cx, y);
+    if (!t.sample && t.sequence) { x.font = "400 " + Math.round(fW * 0.8) + "px 'Be Vietnam Pro', Arial, sans-serif"; x.fillStyle = "#8fa3cc"; x.fillText("cây số " + t.sequence, cx, y + fN * 1.18); }
+    var key = t.id + "|" + fW + "|" + Math.round(maxW), lines = WRAP[key] || (WRAP[key] = wrap(t.wishText, maxW, wf)); x.font = wf; x.fillStyle = "#d9e2f7";
+    for (var i = 0; i < lines.length && i < 3; i++) x.fillText(lines[i], cx, y + fN * 1.18 + fW * (t.sequence ? 1.35 : 0.3) + i * fW * 1.35);
+    x.globalAlpha = 1;
+  }
+
+  /* ---------- tuyết: biểu tượng VML (nếu có ảnh) xen hạt chấm ---------- */
+  var FLAKES = []; for (var fi = 0; fi < 70; fi++) FLAKES.push({ x: Math.random(), y: Math.random(), s: 0.4 + Math.random() * 0.8, v: 0.012 + Math.random() * 0.025, r: Math.random() * 6.28, w: Math.random() * 6.28, logo: fi % 3 === 0, a: 0.35 + Math.random() * 0.5 });
+  function snow(dt, t) { for (var i = 0; i < FLAKES.length; i++) { var f = FLAKES[i]; f.y += f.v * dt * (CALM ? 0.4 : 1); if (f.y > 1.02) { f.y = -0.03; f.x = Math.random(); } var X = (f.x + Math.sin(t * 0.3 + f.w) * 0.012) * W, Y = f.y * H, s = f.s * H * 0.012;
+      x.globalAlpha = f.a; if (f.logo && SNOWIMG) { x.save(); x.translate(X, Y); x.rotate(f.r + t * 0.15); x.drawImage(SNOWIMG, -s, -s * SNOWIMG.height / SNOWIMG.width, s * 2, s * 2 * SNOWIMG.height / SNOWIMG.width); x.restore(); }
+      else { x.fillStyle = "#ffffff"; x.fillRect(X, Y, Math.max(1, s * 0.28), Math.max(1, s * 0.28)); } } x.globalAlpha = 1; }
+
+  /* ---------- màn giới thiệu cây mới ---------- */
+  var INTRO = null, PAUSE = false, rowSpeed = 1, dim = 0;
+  function startIntro(t, manual) { var m = mesh(t); if (m === "bad") { SHOWN[t.id] = 1; return; }
+    if (!manual && realCount() + 1 >= 6 && realCount() < ROW.length) { var keep = []; for (var i = 0; i < ROW.length; i++) if (!ROW[i].sample) keep.push(ROW[i]); ROW = keep; }   /* đủ cây thật: bỏ cây mẫu lúc hàng đang mờ */
+    INTRO = { tree: t, m: m, t0: now(), dur: QUEUE.length > 2 && !manual ? C.introShortSeconds : C.introSeconds, manual: manual, ang: -0.6 }; chime(); }
+  function finishIntro() { var t = INTRO.tree; if (!INTRO.manual) { SHOWN[t.id] = 1; sstore.set("xt-shown", JSON.stringify(SHOWN));
+      var kc = Math.round((L.cx - off) / L.sp), n = ROW.length, j = n ? ((base - kc) % n + n) % n : 0; base = kc + j; ROW.splice(j, 0, t); }   // chèn vào đúng ô đang ở giữa màn hình: cây bên phải giữ nguyên, cây bên trái lùi một ô
+    INTRO = null; }
+
+  /* ---------- vòng vẽ ---------- */
+  var last = now(), ft = 0.033, q = Q >= 0 ? Q : 1, qCheck = 0, frames = 0;
+  function frame() {
+    var t = now(), dt = Math.min(0.1, Math.max(0, t - last)); last = t;   // thời gian thật, chặn bước nhảy khi máy chậm hay tab mở lại
+    ft = ft * 0.95 + dt * 0.05; qCheck += dt; frames++;
+    if (Q < 0 && qCheck > 4) { qCheck = 0; if (ft > 0.045 && q < 2) q++; else if (ft > 0.06 && q === 2 && scale > 0.6) { scale = Math.max(0.6, scale - 0.15); layout(); } else if (ft < 0.022 && q > 0) q--; }   // tự hạ chất lượng nếu dưới ~22 khung hình/giây
+    if (!INTRO && QUEUE.length && dim <= 0.01) { var nx = QUEUE.shift(); startIntro(nx, false); }
+    var ip = INTRO ? (t - INTRO.t0) / INTRO.dur : 0, D = INTRO ? INTRO.dur : 9, te = ip * D;
+    var targetDim = INTRO ? (te < 0.6 ? te / 0.6 : te > D - 1.8 ? Math.max(0, (D - te) / 1.8) : 1) : 0; dim = targetDim;
+    rowSpeed += ((PAUSE ? 0 : INTRO ? 0.25 : 1) - rowSpeed) * Math.min(1, dt * 2);
+    off += dt * rowSpeed * L.sp / C.driftSeconds * (CALM ? 0.5 : 1); while (off >= L.sp) { off -= L.sp; base++; }
+
+    /* nền */
+    var bg = L.port ? (BG.port || BG.land) : (BG.land || BG.port);
+    if (bg) { var iw = bg.naturalWidth || bg.width, ih = bg.naturalHeight || bg.height, s = Math.max(W / iw, H / ih); x.drawImage(bg, (W - iw * s) / 2, (H - ih * s) / 2, iw * s, ih * s); } else { x.fillStyle = "#070b1f"; x.fillRect(0, 0, W, H); }
+    var gv = x.createLinearGradient(0, 0, 0, H); gv.addColorStop(0, "rgba(5,8,22,.35)"); gv.addColorStop(0.45, "rgba(5,8,22,0)"); gv.addColorStop(0.8, "rgba(5,8,22,.25)"); gv.addColorStop(1, "rgba(5,8,22,.75)"); x.fillStyle = gv; x.fillRect(0, 0, W, H);
+
+    /* hàng cây */
+    var n = ROW.length, kmin = Math.floor((-L.sp - off) / L.sp), kmax = Math.ceil((W + L.sp - off) / L.sp), k, rowA = 1 - dim * 0.72;
+    if (n) for (k = kmin; k <= kmax; k++) { var cx = k * L.sp + off, tr = ROW[((base - k) % n + n) % n], m = mesh(tr); if (m === "bad") continue;
+      var cen = 1 - Math.min(1, Math.abs(cx - L.cx) / (W * 0.62)), a = (0.55 + 0.45 * cen) * rowA * (tr.sample ? 0.85 : 1), ang = (CALM ? 0.4 : 1) * t * 6.2832 / C.spinSeconds + (tr.recipe.seed % 628) / 100;
+      XT.draw(x, m, cx, L.ground, L.sc, ang, t, { alpha: a, q: Math.max(q, cen < 0.25 ? 1 : 0) });
+      caption(tr, cx, L.ground + H * 0.022, L.sp * 0.8, (0.45 + 0.55 * cen) * (1 - dim * 0.85), false); }
+
+    /* màn giới thiệu */
+    if (INTRO) { var I = INTRO, grow = Math.min(1, Math.max(0, (te - 0.4) / 1.8)), out = te > D - 1.8 ? Math.min(1, (te - (D - 1.8)) / 1.8) : 0, eo = out * out * (3 - 2 * out);
+      var kc2 = Math.round((L.cx - off) / L.sp), tx = kc2 * L.sp + off, bigSc = L.sc * (L.port ? 1.18 : 1.32), bigG = H * (L.port ? 0.7 : 0.7);
+      var icx = L.cx + (tx - L.cx) * eo, igy = bigG + (L.ground - bigG) * eo, isc = bigSc + (L.sc - bigSc) * eo; I.ang += dt * (CALM ? 0.1 : 0.32);
+      if (te < 1.6) { x.globalCompositeOperation = "lighter"; for (var p = 0; p < 40; p++) { var pr = (p * 0.618) % 1, u = Math.min(1, te / (0.6 + pr * 0.9)), aa = p * 2.4, rr = (1 - u) * H * (0.25 + pr * 0.3);   // hạt sáng tụ về gốc cây
+          x.globalAlpha = (1 - u) * 0.9; var gs = H * 0.012 * (0.6 + pr); x.drawImage(XT.glow(I.m.pal.gar), icx + Math.cos(aa) * rr - gs, igy - H * 0.05 - Math.sin(aa) * rr * 0.6 - gs, gs * 2, gs * 2); } x.globalCompositeOperation = "source-over"; x.globalAlpha = 1; }
+      XT.draw(x, I.m, icx, igy, isc, I.ang, t, { grow: grow, q: q });
+      var ca = te < 1.4 ? 0 : Math.min(1, (te - 1.4) / 0.9) * (1 - out);
+      caption(I.tree, icx, igy + H * 0.022, L.port ? W * 0.8 : W * 0.42, ca, true);
+      if (ca > 0 && I.manual) { x.globalAlpha = ca * 0.8; x.font = Math.round(L.fWish * 0.9) + "px 'Be Vietnam Pro', Arial, sans-serif"; x.fillStyle = "#9fb2d8"; x.textAlign = "center"; x.fillText("đang chiếu lại", icx, H * 0.13); x.globalAlpha = 1; }
+      if (te >= D) finishIntro(); }
+
+    snow(dt, t);
+    raf(frame);
+  }
+
+  /* ---------- nhạc: hộp nhạc tự tổng hợp (không dùng bài hát có bản quyền) + chuông khi có cây mới ---------- */
+  var AC = null, MUSIC = false, musicT = 0, nextNote = 0, step = 0;
+  var SCALE = [0, 2, 4, 7, 9, 12, 14, 16], CH = [[0, 4, 7], [-3, 0, 4], [-7, -3, 0], [-5, -1, 2]];
+  function tone(f, t0, dur, vol, type) { if (!AC) return; var o = AC.createOscillator(), g = AC.createGain(); o.type = type || "sine"; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur); o.connect(g); g.connect(AC.destination); o.start(t0); o.stop(t0 + dur + 0.05); }
+  function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  function chime() { if (!AC || !MUSIC) return; var t0 = AC.currentTime + 0.05; for (var i = 0; i < 5; i++) { tone(hz(84 + SCALE[i]), t0 + i * 0.09, 1.6, 0.05); tone(hz(84 + SCALE[i]) * 2.01, t0 + i * 0.09, 0.8, 0.015); } }
+  function musicTick() { if (!AC || !MUSIC) return; var la = AC.currentTime + 0.4; if (nextNote < AC.currentTime) nextNote = AC.currentTime + 0.05;
+    while (nextNote < la) { var bar = Math.floor(step / 8) % 4, ch = CH[bar], b = step % 8, root = 64;
+      if (b === 0) { tone(hz(root - 24 + ch[0]), nextNote, 2.8, 0.035, "triangle"); }
+      var nt = root + ch[b % 3] + (b > 3 ? 12 : 0) + (b === 7 ? 7 : 0); tone(hz(nt), nextNote, 1.3, 0.028); tone(hz(nt) * 3.01, nextNote, 0.4, 0.006);
+      step++; nextNote += 0.42; } }
+  function toggleMusic() { try { if (!AC) { var A = window.AudioContext || window.webkitAudioContext; if (!A) { toast("TV này không phát được âm thanh từ trang."); return; } AC = new A(); } if (AC.resume) AC.resume(); } catch (e) { toast("Không bật được âm thanh trên TV này."); return; }
+    MUSIC = !MUSIC; $("bMusic").innerHTML = MUSIC ? "Tắt nhạc" : "Bật nhạc"; clearInterval(musicT); if (MUSIC) { nextNote = 0; musicT = setInterval(musicTick, 150); } }
+
+  /* ---------- điều khiển (chuột, màn cảm ứng, remote TV: phím mũi tên + OK) ---------- */
+  var hideT = 0; function wake() { $("btns").className = "show"; clearTimeout(hideT); hideT = setTimeout(function () { if (!overlay()) $("btns").className = ""; }, 7000); }
+  function toast(s) { var e = $("toast"); e.innerHTML = ""; e.appendChild(document.createTextNode(s)); e.style.display = "block"; clearTimeout(toast.t); toast.t = setTimeout(function () { e.style.display = "none"; }, 4000); }
+  function overlay() { return $("bigqr").style.display === "block" || $("gal").style.display === "block"; }
+  $("bPlay").onclick = function () { PAUSE = !PAUSE; this.innerHTML = PAUSE ? "Chạy tiếp" : "Dừng trôi"; };
+  $("bMusic").onclick = toggleMusic;
+  $("bNext").onclick = function () { base++; };
+  $("bFull").onclick = function () { var d = document.documentElement, f = d.requestFullscreen || d.webkitRequestFullscreen || d.mozRequestFullScreen || d.msRequestFullscreen;
+    if (f) { try { var r = f.call(d); if (r && r["catch"]) r["catch"](function () { toast("Hãy chọn Toàn màn hình trong menu trình duyệt của TV."); }); } catch (e) { toast("Hãy chọn Toàn màn hình trong menu trình duyệt của TV."); } } else toast("Hãy chọn Toàn màn hình trong menu trình duyệt của TV."); };
+  $("bQr").onclick = function () { $("bigqr").style.display = "block"; $("bQrClose").focus(); };
+  $("bQrClose").onclick = function () { $("bigqr").style.display = "none"; $("bQr").focus(); };
+  $("bGal").onclick = function () { $("gal").style.display = "block"; renderGal(); };
+  $("bGalClose").onclick = function () { $("gal").style.display = "none"; $("bGal").focus(); };
+  var GAL = [], galOldest = 0;
+  function renderGal() { var list = $("galList"); list.innerHTML = ""; var all = [], seen = {}, i; for (i = 0; i < ROW.length; i++) if (!ROW[i].sample && !seen[ROW[i].id]) { seen[ROW[i].id] = 1; all.push(ROW[i]); } for (i = 0; i < GAL.length; i++) if (!seen[GAL[i].id]) { seen[GAL[i].id] = 1; all.push(GAL[i]); }
+    all.sort(function (a, b) { return b.sequence - a.sequence; });
+    if (!all.length) { var p = document.createElement("p"); p.appendChild(document.createTextNode("Chưa có cây nào. Quét mã QR để thắp cây đầu tiên.")); list.appendChild(p); }
+    for (i = 0; i < all.length; i++) (function (t) { var b = document.createElement("button"); b.className = "it"; var s = document.createElement("b"); s.appendChild(document.createTextNode("#" + t.sequence)); b.appendChild(s); b.appendChild(document.createTextNode(t.displayName)); b.onclick = function () { $("gal").style.display = "none"; if (!INTRO) startIntro(t, true); }; list.appendChild(b); })(all[i]);
+    var first = list.getElementsByTagName("button")[0]; if (first) first.focus(); $("bGalMore").style.display = (galOldest || OLDEST) > 1 ? "inline-block" : "none"; }
+  $("bGalMore").onclick = function () { var from = galOldest || OLDEST; if (from <= 1) return; get("/forest?before=" + from, function (j) { for (var i = 0; i < j.trees.length; i++) GAL.push(j.trees[i]); galOldest = j.trees.length ? j.trees[j.trees.length - 1].sequence : 1; renderGal(); }, function () { toast("Chưa tải được, thử lại sau."); }); };
+  document.onmousemove = wake; document.ontouchstart = wake;
+  document.onkeydown = function (e) { wake(); var k = e.keyCode, el = document.activeElement, inGal = $("gal").style.display === "block", inQr = $("bigqr").style.display === "block";
+    var scope = inGal ? $("gal") : inQr ? $("bigqr") : document, btns = scope.getElementsByTagName("button"), arr = [], i; for (i = 0; i < btns.length; i++) if (btns[i].offsetParent !== null || inGal || inQr) arr.push(btns[i]);
+    var idx = -1; for (i = 0; i < arr.length; i++) if (arr[i] === el) idx = i;
+    if (k === 37 || k === 38) { (arr[Math.max(0, idx - 1)] || arr[0]).focus(); e.preventDefault && e.preventDefault(); }
+    else if (k === 39 || k === 40) { (arr[Math.min(arr.length - 1, idx + 1)] || arr[0]).focus(); e.preventDefault && e.preventDefault(); }
+    else if (k === 8 || k === 27 || k === 10009 || k === 461) { if (inGal) $("bGalClose").onclick(); else if (inQr) $("bQrClose").onclick(); }   // Back trên remote (Tizen 10009, webOS 461)
+    else if ((k === 13) && idx < 0 && arr[0]) arr[0].focus(); };
+  document.addEventListener && document.addEventListener("visibilitychange", function () { if (!document.hidden) { last = now(); schedule(100); } });
+
+  layout(); setCount(); snapshot(); wake(); frame();
+  window.__xt = { get state() { return { rows: ROW.length, real: realCount(), queue: QUEUE.length, intro: INTRO ? INTRO.tree.displayName : null, cursor: CURSOR, total: TOTAL, q: q, ft: Math.round(ft * 1000), scale: scale, base: base }; } };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060a1c">
+<title>Góp giọng đêm Noel · Sing Your Xmas Tree</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:#060a1c;color:#eef2ff;font-family:"Be Vietnam Pro",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+  body{background:#060a1c url("../assets/bg-port.jpg") center top/cover no-repeat fixed}
+  body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(6,10,28,.35),rgba(6,10,28,.15) 35%,rgba(6,10,28,.85) 75%,#060a1c);pointer-events:none}
+  main{position:relative;max-width:460px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 20px 34px;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+  #logo{height:30px;margin-top:4px;text-align:center}#logo img{height:100%}#logo span{display:block;font-size:8px;letter-spacing:.55em;color:#cfd7ee;margin-top:4px}
+  h1{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:29px;margin:10px 0 0;color:#fff7e6;text-shadow:0 0 18px rgba(255,220,160,.35);letter-spacing:.02em;text-align:center}
+  #stage{position:relative;width:100%;aspect-ratio:1/1.02;margin:4px 0 0}
+  #tc{width:100%;height:100%;display:block}
+  .scr{width:100%;text-align:center}
+  h2{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:23px;margin:4px 0 6px;color:#fff4dc}
+  p{margin:0 0 10px;line-height:1.5;color:#c6d0ea;font-size:15px}
+  label{display:block;text-align:left;font-size:13px;color:#9fb2d8;margin:6px 0 6px 4px}
+  input{width:100%;font:inherit;font-size:17px;padding:14px 16px;border-radius:14px;border:1px solid rgba(160,180,230,.35);background:rgba(10,16,40,.75);color:#fff;outline:none}
+  input:focus{border-color:#ffd98a;box-shadow:0 0 0 3px rgba(255,217,138,.18)}
+  .note{font-size:12.5px;color:#8fa3cc;text-align:left;margin:7px 4px 0}
+  .err{color:#ffb3a6;font-size:13.5px;text-align:left;margin:7px 4px 0;min-height:0}
+  .btn{display:block;width:100%;margin:16px 0 0;padding:17px;border:0;border-radius:40px;font:inherit;font-size:18px;font-weight:600;letter-spacing:.02em;color:#1b1406;background:linear-gradient(180deg,#ffe3a6,#e8b65a);box-shadow:0 8px 30px rgba(232,182,90,.35),inset 0 1px 0 rgba(255,255,255,.6);cursor:pointer}
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:rgba(20,28,60,.7);color:#e7ecff;box-shadow:none;border:1px solid rgba(160,180,230,.35);font-weight:500;font-size:16px;padding:14px}
+  .btn:disabled{opacity:.45}
+  .cap{font-size:12.5px;color:#9fb2d8;margin-top:9px}
+  .rec h2{color:#ffd98a}
+  #meter{height:46px;display:flex;align-items:center;justify-content:center;gap:4px;margin:4px 0 6px}
+  #meter i{display:block;width:5px;border-radius:3px;background:linear-gradient(180deg,#fff3cf,#e8b65a);height:6px;transition:height .06s}
+  #clock{font-family:"Playfair Display",Georgia,serif;font-size:40px;color:#fff7e6;margin:2px 0}
+  .ring{width:12px;height:12px;border-radius:50%;background:#ff5a5a;display:inline-block;margin-right:8px;animation:bl 1s infinite;vertical-align:1px}
+  @keyframes bl{50%{opacity:.25}}
+  .name{font-family:"Playfair Display",Georgia,serif;font-size:27px;color:#fff4dc;margin:2px 0 0;word-break:break-word}
+  .seq{font-size:13px;color:#8fa3cc;letter-spacing:.08em;margin:4px 0 10px}
+  .wish{font-size:17px;line-height:1.5;color:#e4eaf9;margin:0 6px 4px}
+  .ok{display:inline-block;margin:12px 0 0;padding:7px 14px;border-radius:30px;background:rgba(120,230,170,.12);border:1px solid rgba(120,230,170,.4);color:#a8f0c8;font-size:13.5px}
+  .spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,217,138,.3);border-top-color:#ffd98a;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:8px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .thanks{margin-top:auto;padding-top:26px;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:13.5px;color:#cbbfa4;text-align:center;line-height:1.5}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div id="logo"></div>
+  <h1>Sing Your Xmas Tree</h1>
+  <div id="stage"><canvas id="tc" width="900" height="918"></canvas></div>
+
+  <section class="scr" id="sHome">
+    <h2>Góp giọng đêm Noel</h2>
+    <p>Nói hoặc hát một câu để thắp sáng cây thông của bạn trên TV.</p>
+    <label for="name">Tên hoặc biệt danh</label>
+    <input id="name" maxlength="60" autocomplete="nickname" enterkeyhint="go" placeholder="Tên hoặc biệt danh của bạn">
+    <div class="note">Tên và cây sẽ được lưu, ai có link cũng xem được.</div>
+    <div class="err" id="nameErr" hidden></div>
+    <button class="btn" id="bSing">Chạm để hát</button>
+    <div class="cap">Tối đa 6 giây · Không lưu bản ghi âm</div>
+    <div class="err" id="micErr" hidden style="text-align:center"></div>
+  </section>
+
+  <section class="scr rec" id="sRec" hidden>
+    <h2><span class="ring"></span>Đang lắng nghe…</h2>
+    <div id="meter"></div>
+    <div id="clock">6</div>
+    <button class="btn ghost" id="bStop" disabled>Hát xong</button>
+  </section>
+
+  <section class="scr" id="sSend" hidden>
+    <h2 id="sendTitle"><span class="spin"></span>Đang thắp sáng…</h2>
+    <p id="sendMsg">Cây của bạn đang được gửi lên TV.</p>
+    <button class="btn" id="bRetry" hidden>Gửi lại cây</button>
+    <button class="btn ghost" id="bDiscard" hidden>Bỏ cây này, hát lại</button>
+  </section>
+
+  <section class="scr" id="sDone" hidden>
+    <div class="name" id="dName"></div>
+    <div class="seq" id="dSeq"></div>
+    <div class="wish" id="dWish"></div>
+    <div class="ok" id="dOk">Đã gửi lên TV</div>
+    <p id="dQueue" style="font-size:13px;margin-top:10px"></p>
+    <button class="btn" id="bPoster">Lưu ảnh cây</button>
+    <button class="btn ghost" id="bAgain">Hát thêm một lần</button>
+  </section>
+
+  <div class="thanks">Cảm ơn bạn vì một năm đồng hành cùng VML<br>và tất cả những phép màu bạn đã mang đến.</div>
+</main>
+
+<script src="../js/core.js"></script>
+<script>
+"use strict";
+/* ===================================================================================================
+   MÀN ĐIỆN THOẠI: nhập tên → thu tối đa 6 giây → đo đặc trưng giọng ngay trên máy → công thức cây → gửi lên máy chủ.
+   Âm thanh không rời khỏi điện thoại. Chỉ tên và công thức cây được gửi đi.
+   =================================================================================================== */
+const C = XT.CONFIG, $ = id => document.getElementById(id), cv = $("tc"), x = cv.getContext("2d");
+const CDN = "https://d2ol7oe51mr4n9.cloudfront.net/user_2vybgglAYZMtuRPV18Aqg7zS5iW/";
+const LS = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); } catch (e) {} } };
+function show(id) { for (const s of ["sHome", "sRec", "sSend", "sDone"]) $(s).hidden = s !== id; }
+const loadImg = src => new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
+function whiten(im, dark) { const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight; const g = c.getContext("2d"); g.drawImage(im, 0, 0); const d = g.getImageData(0, 0, c.width, c.height), p = d.data;
+  for (let i = 0; i < p.length; i += 4) { const l = p[i] * .3 + p[i + 1] * .59 + p[i + 2] * .11; p[i + 3] = Math.round((dark ? 255 - l : l) * p[i + 3] / 255); p[i] = p[i + 1] = p[i + 2] = 255; } g.putImageData(d, 0, 0); return c; }
+let LOGO = null, BGP = null;
+loadImg(C.logoWordmark).then(im => { if (!im) return; LOGO = whiten(im, true); const i = new Image(); i.src = LOGO.toDataURL(); i.alt = "VML"; $("logo").appendChild(i); const s = document.createElement("span"); s.textContent = "VIỆT NAM"; $("logo").appendChild(s); });
+loadImg("../assets/bg-port.jpg").then(im => im || loadImg(CDN + "1f63ebf9-36ae-4dc4-b12a-0bc1c913fbd4.jpg")).then(im => { BGP = im; if (im && !im.src.includes("/assets/")) document.body.style.backgroundImage = `url("${im.src}")`; });
+
+/* ---------- cây trên sân khấu ---------- */
+let VIEW = { m: XT.build(XT.sampleRecipe(2026)), grow: 1, glow: 0, sample: true }, t0 = performance.now();
+function loop() { requestAnimationFrame(loop); const t = (performance.now() - t0) / 1000, W = cv.width, H = cv.height; x.clearRect(0, 0, W, H);
+  if (VIEW.glow > 0.02) { x.globalCompositeOperation = "lighter"; x.globalAlpha = VIEW.glow; const g = XT.glow(VIEW.m.pal.gar); x.drawImage(g, W / 2 - W * .45, H * .2, W * .9, H * .75); x.globalAlpha = 1; x.globalCompositeOperation = "source-over"; }
+  XT.draw(x, VIEW.m, W / 2, H * .93, H * .68, t * 6.2832 / 40 + .4, t, { grow: VIEW.grow, alpha: VIEW.sample ? .75 : 1 });
+  if (VIEW.sample) { x.font = "500 22px 'Be Vietnam Pro', sans-serif"; x.fillStyle = "rgba(200,212,240,.7)"; x.textAlign = "center"; x.fillText("Mẫu", W / 2, H * .985); } }
+loop();
+
+/* ---------- tên ---------- */
+$("name").value = LS.get("xt-name") || "";
+function readName() { const n = XT.cleanName($("name").value); if (!n) { $("nameErr").textContent = "Bạn nhập tên hoặc biệt danh trước nhé."; $("nameErr").hidden = false; $("name").focus(); return null; } $("nameErr").hidden = true; LS.set("xt-name", n); return n; }
+$("name").addEventListener("input", () => { $("nameErr").hidden = true; });
+$("name").addEventListener("keydown", e => { if (e.key === "Enter") $("bSing").click(); });
+
+/* ===================================================================================================
+   THU ÂM VÀ ĐO ĐẶC TRƯNG (AudioCapture + FeatureExtractor)
+   Mỗi 50 ms đọc 2048 mẫu: độ to (RMS), cao độ (YIN, chỉ giữ khung đủ tin cậy), độ sáng phổ (spectral centroid), độ đổi phổ (flux).
+   =================================================================================================== */
+let REC = null;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function yin(buf, sr) {   // trả [tần số, độ tin cậy 0..1] hoặc null
+  const N = 1024, minT = Math.floor(sr / 1000), maxT = Math.min(Math.floor(sr / 70), buf.length - N - 1), d = new Float32Array(maxT + 1);
+  for (let t = 1; t <= maxT; t++) { let s = 0; for (let j = 0; j < N; j++) { const v = buf[j] - buf[j + t]; s += v * v; } d[t] = s; }
+  let run = 0, best = -1, bv = 1; for (let t = 1; t <= maxT; t++) { run += d[t]; const c = run > 0 ? d[t] * t / run : 1; d[t] = c; }
+  for (let t = minT; t <= maxT; t++) if (d[t] < 0.15) { while (t + 1 <= maxT && d[t + 1] < d[t]) t++; best = t; bv = d[t]; break; }
+  if (best < 0) return null; let tt = best; if (best > 1 && best < maxT) { const a = d[best - 1], b = d[best], c = d[best + 1], den = a - 2 * b + c; if (den) tt = best + Math.max(-1, Math.min(1, (a - c) / (2 * den))); }
+  return [sr / tt, 1 - bv];
+}
+async function startRec() {
+  const name = readName(); if (!name) return; $("micErr").hidden = true;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return micError("Trình duyệt này chưa cho dùng micro. Hãy mở link bằng Safari hoặc Chrome của máy (không mở trong ứng dụng chat).");
+  let ac; try { const A = window.AudioContext || window.webkitAudioContext; ac = new A(); if (ac.state === "suspended") await ac.resume(); } catch (e) { return micError("Máy này chưa phát/thu được âm thanh từ trang web."); }   // tạo AudioContext ngay trong thao tác chạm
+  const session = REC = { ac, stopped: false, frames: [], name };
+  let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
+  catch (e) { ac.close && ac.close(); REC = null; return micError(e && e.name === "NotAllowedError" ? "Bạn chưa cho phép dùng micro. Mở cài đặt trang (biểu tượng ổ khoá hoặc chữ aA cạnh địa chỉ), cho phép Micro rồi chạm lại." : "Không mở được micro. Kiểm tra máy có micro và không ứng dụng nào khác đang dùng nó."); }
+  if (session !== REC || session.stopped || document.hidden) { stream.getTracks().forEach(t => t.stop()); ac.close && ac.close(); return; }   // người dùng đã rời trang khi hộp xin quyền còn mở
+  session.stream = stream; const src = ac.createMediaStreamSource(stream), an = ac.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = 0; src.connect(an); session.src = src;
+  const td = new Float32Array(2048), fd = new Float32Array(an.frequencyBinCount), sr = ac.sampleRate, binHz = sr / an.fftSize; let prev = null;
+  show("sRec"); $("bStop").disabled = true; const bars = []; $("meter").innerHTML = ""; for (let i = 0; i < 22; i++) { const b = document.createElement("i"); $("meter").appendChild(b); bars.push(b); }
+  VIEW = { m: XT.build(XT.sampleRecipe(7 + Math.floor(Math.random() * 400))), grow: 0, glow: 0, sample: false };
+  const T0 = performance.now(), D = C.recordSeconds * 1000;
+  session.timer = setInterval(() => {
+    const el = performance.now() - T0; if (el >= D) return stopRec(false);
+    if (an.getFloatTimeDomainData) an.getFloatTimeDomainData(td); else { const b = new Uint8Array(2048); an.getByteTimeDomainData(b); for (let i = 0; i < 2048; i++) td[i] = (b[i] - 128) / 128; }
+    an.getFloatFrequencyData(fd); let e = 0; for (let i = 0; i < td.length; i++) e += td[i] * td[i]; const rms = Math.sqrt(e / td.length);
+    let num = 0, den = 0, flux = 0; const mag = new Float32Array(fd.length); for (let i = 1; i < fd.length; i++) { const f = i * binHz; if (f < 80 || f > 8000) continue; const m = Math.pow(10, fd[i] / 20); mag[i] = m; num += f * m; den += m; if (prev) flux += Math.max(0, m - prev[i]); }
+    prev = mag; const p = rms > 0.004 ? yin(td, sr) : null;
+    session.frames.push({ t: el / 1000, rms, cen: den > 0 ? num / den : 0, flux: den > 0 ? flux / den : 0, f: p ? p[0] : 0, conf: p ? p[1] : 0 });
+    const lv = Math.min(1, rms * 12); bars.forEach((b, i) => { b.style.height = (6 + lv * 38 * (0.45 + 0.55 * Math.abs(Math.sin(i * 1.7 + el / 140)))) + "px"; });
+    VIEW.grow = Math.min(1, el / D * 1.05); VIEW.glow = VIEW.glow * .7 + lv * .3 * .6;   // cây xem trước mọc theo thời gian và loé theo độ to
+    $("clock").textContent = Math.max(0, Math.ceil((D - el) / 1000)); if (el > C.minSeconds * 1000) $("bStop").disabled = false;
+  }, 50);
+}
+function release(s) { if (!s) return; s.stopped = true; clearInterval(s.timer); try { s.src && s.src.disconnect(); } catch (e) {} if (s.stream) s.stream.getTracks().forEach(t => t.stop()); try { s.ac.close && s.ac.close(); } catch (e) {} }   // tắt hẳn micro, giải phóng âm thanh
+function stopRec(cancel) { const s = REC; if (!s || s.stopped) return; release(s); REC = null; VIEW.glow = 0;
+  if (cancel) { show("sHome"); VIEW = { m: XT.build(XT.sampleRecipe(2026)), grow: 1, glow: 0, sample: true }; micError("Bạn vừa rời trang nên mình đã dừng thu. Chạm để hát lại nhé."); return; }
+  const F = features(s.frames); s.frames = null;   // bỏ dữ liệu âm thanh ngay sau khi đã có đặc trưng
+  if (F.err) { show("sHome"); VIEW = { m: XT.build(XT.sampleRecipe(2026)), grow: 1, glow: 0, sample: true }; micError(F.err); return; }
+  const recipe = XT.mapFeatures(F); send({ name: s.name, recipe, idem: newKey() });
+}
+$("bSing").onclick = startRec; $("bStop").onclick = () => stopRec(false);
+document.addEventListener("visibilitychange", () => { if (document.hidden && REC) stopRec(true); });
+window.addEventListener("pagehide", () => { if (REC) release(REC); });
+function micError(s) { $("micErr").textContent = s; $("micErr").hidden = false; }
+
+/* đặc trưng đã chuẩn hoá 0..1 (quy ước nghệ thuật, không đo gì về con người) */
+function features(fr) {
+  if (!fr || fr.length < 12) return { err: "Đoạn thu ngắn quá. Hát thêm một chút nhé." };
+  const q = (a, p) => { const s = a.slice().sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.max(0, Math.round(p * (s.length - 1))))]; }, cl = v => Math.max(0, Math.min(1, v));
+  const rms = fr.map(f => f.rms), floor = Math.max(0.0015, q(rms, 0.1)), thr = Math.max(0.009, floor * 2.6), act = fr.filter(f => f.rms > thr);
+  if (q(rms, 0.95) < 0.012 || act.length * 0.05 < 0.5) return { err: "Mình chưa nghe rõ. Lại gần micro hơn và hát to hơn một chút nhé." };
+  const voiced = fr.filter(f => f.rms > thr && f.conf > 0.82 && f.f > 70 && f.f < 1000), semi = voiced.map(f => 12 * Math.log2(f.f / 110)), hasP = voiced.length >= Math.max(5, act.length * 0.2);
+  const pMed = hasP ? q(semi, 0.5) : 12, pIqr = hasP ? q(semi, 0.75) - q(semi, 0.25) : 2, pRange = hasP ? q(semi, 0.9) - q(semi, 0.1) : 4;
+  const ar = act.map(f => f.rms), mean = ar.reduce((a, b) => a + b, 0) / ar.length, sd = Math.sqrt(ar.reduce((a, b) => a + (b - mean) ** 2, 0) / ar.length);
+  let onsets = 0; for (let i = 2; i < fr.length; i++) if (fr[i].rms > thr && fr[i].rms > fr[i - 2].rms * 1.8 && fr[i - 1].rms <= fr[i].rms) { onsets++; i += 3; }   // mỗi lần âm lượng bật lên là một nhịp
+  const span = (act[act.length - 1].t - act[0].t) || 0.5, cen = act.reduce((a, f) => a + f.cen, 0) / act.length, flux = act.reduce((a, f) => a + f.flux, 0) / act.length;
+  const env = []; for (let k = 0; k < 12; k++) { const a = act[0].t + span * k / 12, b = act[0].t + span * (k + 1) / 12, w = fr.filter(f => f.t >= a && f.t < b); env.push(w.length ? w.reduce((s, f) => s + f.rms, 0) / w.length : 0); }
+  return { pitch: hasP ? cl((pMed - 3) / 30) : 0.5, pvar: hasP ? cl(pIqr / 7) : 0.3, prange: hasP ? cl(pRange / 16) : 0.3, loud: cl(20 * Math.log10(q(ar, 0.5) / floor) / 36),
+    contrast: cl(sd / mean / 0.9), centroid: cl(Math.log2(Math.max(200, cen) / 300) / 3.6), flux: cl(onsets / span / 4 * 0.7 + flux * 0.3), voiced: cl(act.length / fr.length), period: hasP ? cl(voiced.reduce((a, f) => a + f.conf, 0) / voiced.length) : 0.2, env };
+}
+
+/* ===================================================================================================
+   GỬI CÂY. Khoá lượt (idem) giữ trong máy: mất mạng giữa chừng thì gửi lại đúng khoá đó, máy chủ trả về đúng cây cũ, không tạo trùng.
+   =================================================================================================== */
+const newKey = () => { const a = new Uint8Array(18); crypto.getRandomValues(a); return Array.from(a, b => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join(""); };
+let PENDING = null;
+async function send(job) {
+  PENDING = job; LS.set("xt-pending", JSON.stringify(job)); show("sSend"); $("bRetry").hidden = $("bDiscard").hidden = true;
+  $("sendTitle").innerHTML = '<span class="spin"></span>Đang thắp sáng…'; $("sendMsg").textContent = "Cây của bạn đang được gửi lên TV.";
+  VIEW = { m: XT.build(job.recipe), grow: 1, glow: 0, sample: false };
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try { const ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(() => ctl && ctl.abort(), 12000);
+      const r = await fetch(C.api + "/trees", { method: "POST", headers: { "content-type": "application/json", "Idempotency-Key": job.idem }, body: JSON.stringify(job), signal: ctl ? ctl.signal : undefined }); clearTimeout(tm);
+      const j = await r.json().catch(() => null);
+      if (r.ok && j && j.ok) { LS.del("xt-pending"); PENDING = null; return done(j.tree, true); }
+      if (r.status >= 400 && r.status < 500 && r.status !== 429) { $("sendTitle").textContent = "Chưa gửi được"; $("sendMsg").textContent = (j && j.error) || "Máy chủ không nhận cây này."; $("bDiscard").hidden = false; return; }
+    } catch (e) {}
+    await sleep(1200 * (attempt + 1));
+  }
+  $("sendTitle").textContent = "Mạng đang chập chờn"; $("sendMsg").textContent = "Cây của bạn vẫn được giữ trên máy. Bấm Gửi lại cây khi mạng ổn, không cần hát lại."; $("bRetry").hidden = $("bDiscard").hidden = false;
+}
+$("bRetry").onclick = () => PENDING && send(PENDING);
+$("bDiscard").onclick = () => { LS.del("xt-pending"); PENDING = null; toHome(); };
+
+/* ---------- kết quả ---------- */
+let TREE = null;
+function done(tree, fresh) {
+  TREE = tree; VIEW = { m: XT.build(tree.recipe), grow: fresh ? 0 : 1, glow: 0, sample: false }; show("sDone");
+  if (fresh) { const g0 = performance.now(), tick = () => { VIEW.grow = Math.min(1, (performance.now() - g0) / 1800); if (VIEW.grow < 1) requestAnimationFrame(tick); }; tick(); }
+  $("dName").textContent = tree.displayName; $("dSeq").textContent = "CÂY SỐ " + tree.sequence; $("dWish").textContent = tree.wishText;
+  $("dOk").hidden = !fresh; $("dQueue").textContent = fresh ? "Nếu nhiều người cùng hát, cây của bạn sẽ chờ tới lượt để xuất hiện trên TV." : "";
+  history.replaceState(null, "", location.pathname + "?tree=" + encodeURIComponent(tree.id));
+}
+function toHome() { TREE = null; show("sHome"); VIEW = { m: XT.build(XT.sampleRecipe(2026)), grow: 1, glow: 0, sample: true }; history.replaceState(null, "", location.pathname); }
+$("bAgain").onclick = () => { toHome(); $("name").focus(); };
+
+/* ---------- ảnh kỷ niệm 1440 × 2560, dựng lại từ đúng công thức cây ---------- */
+async function poster() {
+  if (!TREE) return; $("bPoster").disabled = true; $("bPoster").textContent = "Đang tạo ảnh…";
+  try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
+  const Wp = 1440, Hp = 2560, c = document.createElement("canvas"); c.width = Wp; c.height = Hp; const g = c.getContext("2d");
+  if (BGP) { const s = Math.max(Wp / BGP.naturalWidth, Hp / BGP.naturalHeight); g.drawImage(BGP, (Wp - BGP.naturalWidth * s) / 2, (Hp - BGP.naturalHeight * s) / 2, BGP.naturalWidth * s, BGP.naturalHeight * s); } else { g.fillStyle = "#070b1f"; g.fillRect(0, 0, Wp, Hp); }
+  const gr = g.createLinearGradient(0, 0, 0, Hp); gr.addColorStop(0, "rgba(6,10,28,.25)"); gr.addColorStop(.6, "rgba(6,10,28,.1)"); gr.addColorStop(1, "rgba(6,10,28,.9)"); g.fillStyle = gr; g.fillRect(0, 0, Wp, Hp);
+  g.textAlign = "center"; g.textBaseline = "top";
+  if (LOGO) { const h = 74, w = h * LOGO.width / LOGO.height; g.drawImage(LOGO, (Wp - w) / 2, 120, w, h); g.font = "500 22px 'Be Vietnam Pro', sans-serif"; g.fillStyle = "#cfd7ee"; g.fillText("V I Ệ T   N A M", Wp / 2, 212); }
+  g.font = "500 84px 'Playfair Display', Georgia, serif"; g.fillStyle = "#fff7e6"; g.fillText("Sing Your Xmas Tree", Wp / 2, 290);
+  XT.draw(g, XT.build(TREE.recipe), Wp / 2, 1640, 1080, 0.55, 3.1, {});
+  let fs = 92; g.font = `500 ${fs}px 'Playfair Display', Georgia, serif`; while (g.measureText(TREE.displayName).width > Wp - 160 && fs > 40) { fs -= 4; g.font = `500 ${fs}px 'Playfair Display', Georgia, serif`; }
+  g.fillStyle = "#fff4dc"; g.fillText(TREE.displayName, Wp / 2, 1730); g.font = "400 30px 'Be Vietnam Pro', sans-serif"; g.fillStyle = "#8fa3cc"; g.fillText("CÂY SỐ " + TREE.sequence, Wp / 2, 1740 + fs * 1.15);
+  g.font = "300 46px 'Be Vietnam Pro', sans-serif"; g.fillStyle = "#e4eaf9"; const words = TREE.wishText.split(" "), lines = []; let cur = "";
+  for (const w of words) { const t = cur ? cur + " " + w : w; if (g.measureText(t).width > Wp - 220 && cur) { lines.push(cur); cur = w; } else cur = t; } if (cur) lines.push(cur);
+  lines.forEach((l, i) => g.fillText(l, Wp / 2, 1850 + fs * 1.15 + i * 66));
+  g.font = "italic 500 34px 'Playfair Display', Georgia, serif"; g.fillStyle = "#cbbfa4"; g.fillText(C.thanks[0], Wp / 2, 2380); g.fillText(C.thanks[1], Wp / 2, 2428);
+  const blob = await new Promise(ok => c.toBlob(ok, "image/png")), fn = "cay-thong-" + TREE.sequence + ".png";
+  $("bPoster").disabled = false; $("bPoster").textContent = "Lưu ảnh cây";
+  try { const file = new File([blob], fn, { type: "image/png" }); if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "Cây thông của " + TREE.displayName }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fn; document.body.appendChild(a); a.click(); a.remove();
+}
+$("bPoster").onclick = poster;
+
+/* ---------- mở trang: xem lại cây (?tree=…), hoặc gửi nốt cây còn dở ---------- */
+(async () => {
+  const id = new URLSearchParams(location.search).get("tree");
+  if (id) { try { const j = await (await fetch(C.api + "/tree?id=" + encodeURIComponent(id))).json(); if (j.ok) return done(j.tree, false); } catch (e) {} micError("Không mở được cây này. Có thể link bị sai hoặc mạng đang chậm."); }
+  try { const p = JSON.parse(LS.get("xt-pending") || "null"); if (p && p.idem && p.recipe) send(p); } catch (e) {}
+})();
+window.__sing = { features, mapFeatures: XT.mapFeatures, send, done };
+</script>
+</body>
+</html>
