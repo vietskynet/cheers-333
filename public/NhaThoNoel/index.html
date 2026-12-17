@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thánh Đường Mùa Noel · Album nhà thờ TP.HCM 2026</title>
+<meta name="description" content="Album ảnh các nhà thờ lớn ở TP.HCM trang trí Giáng sinh 2026, tổng hợp từ báo chí, lọc theo quận.">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.weserv.nl">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Be+Vietnam+Pro:wght@400;600;700&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+:root{
+  --paper:#f5f0e6; --paper2:#ece4d4; --ink:#16130f; --ink2:#4a443b; --mute:#8a8174;
+  --red:#b3122e; --gold:#b08a3c; --rule:#16130f;
+  --serif:"Source Serif 4",Georgia,serif; --display:"Playfair Display",Georgia,serif; --ui:"Be Vietnam Pro",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.55;
+  background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:3px 3px}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 22px}
+
+/* ---------- Masthead ---------- */
+.topbar{font-family:var(--ui);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between;gap:12px;padding:12px 0 8px;border-bottom:1px solid var(--rule);color:var(--ink2)}
+.topbar b{color:var(--red)}
+.mast{text-align:center;padding:18px 0 10px;border-bottom:4px double var(--rule)}
+.mast .kick{font-family:var(--ui);font-weight:700;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--red)}
+.mast h1{font-family:var(--display);font-weight:900;font-size:clamp(44px,9.5vw,128px);line-height:.92;margin:6px 0 8px;letter-spacing:-.02em}
+.mast h1 i{font-style:italic;font-weight:600;color:var(--red)}
+.mast .sub{font-style:italic;color:var(--ink2);font-size:clamp(15px,1.6vw,19px);max-width:780px;margin:0 auto}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:0;font-family:var(--ui);font-size:12px;text-transform:uppercase;letter-spacing:.1em;padding:9px 0;border-bottom:1px solid var(--rule)}
+.stats span{padding:0 16px;border-left:1px solid var(--mute)}
+.stats span:first-child{border-left:0}
+.stats b{font-family:var(--display);font-size:18px;letter-spacing:0;margin-right:5px}
+
+/* ---------- Filters ---------- */
+.filters{position:sticky;top:0;z-index:20;background:rgba(245,240,230,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.filters .wrap{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px}
+.fl{font-family:var(--ui);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);flex:none}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font-family:var(--ui);font-size:13px;font-weight:600;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:6px 13px;cursor:pointer;white-space:nowrap;transition:.15s}
+.chip small{font-weight:400;opacity:.6;margin-left:4px}
+.chip:hover{background:var(--paper2)}
+.chip.on{background:var(--ink);color:var(--paper)}
+.toggle{flex:none;font-family:var(--ui);font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px;cursor:pointer;user-select:none;border-left:1px solid var(--mute);padding-left:12px}
+.toggle input{accent-color:var(--red);width:16px;height:16px}
+
+/* ---------- Grid of stories ---------- */
+.paper{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-flow:row dense;gap:0 28px;padding:26px 0 10px}
+.story{grid-column:span 6;padding:20px 0 26px;border-top:1px solid var(--rule);position:relative;opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.story.in{opacity:1;transform:none}
+.story.v-lead{grid-column:1/-1;border-top:0;padding-top:4px}
+.story.v-wide{grid-column:span 8}
+.story.v-side{grid-column:span 4}
+.story.v-half{grid-column:span 6}
+.story.v-third{grid-column:span 4}
+.story.v-full{grid-column:1/-1}
+.kicker{font-family:var(--ui);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.kicker .dot{width:4px;height:4px;background:var(--red);border-radius:50%}
+.kicker .ward{color:var(--ink2);font-weight:600}
+.badge{font-family:var(--ui);font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:3px 7px;border:1px solid currentColor;border-radius:2px;margin-left:auto;white-space:nowrap}
+.badge.y26{color:#fff;background:var(--red);border-color:var(--red)}
+.badge.old{color:var(--ink2)}
+.badge.arch{color:var(--gold)}
+.story h2{font-family:var(--display);font-weight:800;line-height:1.05;margin:8px 0 4px;letter-spacing:-.01em;font-size:clamp(24px,2.6vw,34px)}
+.story .alt{font-style:italic;color:var(--ink2);font-size:14px;margin:0 0 6px}
+.story h3{font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.3;margin:0 0 8px}
+.story p.deck{margin:0 0 12px;color:var(--ink2)}
+.v-lead h2{font-size:clamp(34px,5vw,64px)}
+.v-lead h3{font-size:clamp(20px,2vw,26px);font-style:italic;font-weight:400}
+.v-third h2{font-size:clamp(22px,2.1vw,28px)}
+.addr{font-family:var(--ui);font-size:12px;color:var(--mute);margin-top:2px}
+
+/* photo collages */
+.ph{display:grid;gap:6px;margin:12px 0 8px}
+.ph figure{margin:0;position:relative;overflow:hidden;background:#d9d0bf;cursor:zoom-in}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease,opacity .5s;opacity:0}
+.ph img.ok{opacity:1}
+.ph figure:hover img{transform:scale(1.04)}
+.ph figure .n{position:absolute;right:8px;bottom:8px;font-family:var(--ui);font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.55);padding:4px 9px;border-radius:2px}
+.ph figure.err{display:none}
+.lay-lead{grid-template-columns:2.2fr 1fr 1fr;grid-template-rows:260px 260px}
+.lay-lead figure:first-child{grid-row:1/3}
+.lay-3{grid-template-columns:2fr 1fr;grid-template-rows:200px 200px}
+.lay-3 figure:first-child{grid-row:1/3}
+.lay-4{grid-template-columns:1fr 1fr 1fr;grid-template-rows:250px 130px}
+.lay-4 figure:first-child{grid-column:1/4}
+.lay-2{grid-template-columns:1fr 1fr;grid-template-rows:230px}
+.lay-1{grid-template-rows:340px}
+.lay-tall{grid-template-rows:420px}
+.lay-strip{grid-template-columns:repeat(5,1fr);grid-template-rows:120px}
+.v-third .lay-3{grid-template-columns:1fr 1fr;grid-template-rows:230px 120px}
+.v-third .lay-3 figure:first-child{grid-row:auto;grid-column:1/3}
+.caption{font-size:13.5px;color:var(--ink2);font-style:italic;margin:0 0 4px}
+.src{font-family:var(--ui);font-size:11.5px;color:var(--mute);line-height:1.5}
+.src a{color:var(--ink2);text-decoration:underline;text-decoration-color:rgba(0,0,0,.25)}
+.src a:hover{color:var(--red)}
+
+/* fact boxes */
+.fact{grid-column:span 4;border-top:1px solid var(--rule);padding:24px 0;display:flex;flex-direction:column;justify-content:center}
+.fact .big{font-family:var(--display);font-weight:900;font-size:clamp(54px,6vw,88px);line-height:.9;color:var(--red)}
+.fact .lbl{font-family:var(--display);font-style:italic;font-size:20px;line-height:1.25;margin-top:6px}
+.fact .who{font-family:var(--ui);font-size:11.5px;color:var(--mute);margin-top:8px;text-transform:uppercase;letter-spacing:.1em}
+.quote{grid-column:1/-1;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:6px 0 0;padding:26px 8%;text-align:center;font-family:var(--display);font-style:italic;font-size:clamp(22px,3vw,36px);line-height:1.25}
+.quote small{display:block;font-family:var(--ui);font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:10px}
+
+.empty{grid-column:1/-1;text-align:center;padding:60px 0;font-style:italic;color:var(--ink2)}
+footer{border-top:4px double var(--rule);margin-top:20px;padding:22px 0 60px;font-family:var(--ui);font-size:13px;color:var(--ink2);line-height:1.6}
+footer h4{font-family:var(--display);font-size:22px;margin:0 0 6px;color:var(--ink)}
+footer .cols{display:grid;grid-template-columns:2fr 1fr;gap:30px}
+footer ol{margin:6px 0 0;padding-left:20px;columns:2;column-gap:28px}
+footer li{break-inside:avoid;margin-bottom:3px}
+
+/* ---------- Lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(12,10,8,.96);display:none;color:#eee;font-family:var(--ui)}
+.lb.on{display:flex;flex-direction:column}
+.lb .stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:0;padding:56px 64px 8px;touch-action:pan-y}
+.lb .stage img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.6);transition:opacity .25s}
+.lb .meta{padding:10px 22px 20px;max-width:980px;margin:0 auto;text-align:center}
+.lb .meta .t{font-family:var(--display);font-size:20px;color:#fff}
+.lb .meta .c{font-family:var(--serif);font-style:italic;font-size:15px;color:#cfc6b6;margin:4px 0}
+.lb .meta .s{font-size:12px;color:#9c9384}
+.lb .meta .s a{color:#e8d9b8}
+.lb button{position:absolute;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;width:46px;height:46px;border-radius:50%;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb button:hover{background:rgba(255,255,255,.2)}
+.lb .x{top:10px;right:12px}
+.lb .pv{left:12px;top:50%;margin-top:-23px}
+.lb .nx{right:12px;top:50%;margin-top:-23px}
+.lb .cnt{position:absolute;top:22px;left:20px;font-size:12px;letter-spacing:.1em;color:#9c9384}
+
+@media (max-width:980px){
+  .story,.story.v-wide,.story.v-side,.story.v-half,.story.v-third{grid-column:1/-1}
+  .fact{grid-column:span 6}
+  .lay-lead{grid-template-columns:1fr 1fr;grid-template-rows:300px 150px 150px}
+  .lay-lead figure:first-child{grid-row:auto;grid-column:1/3}
+  footer .cols{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .wrap{padding:0 14px}
+  .topbar{font-size:10.5px}
+  .topbar .r{display:none}
+  .stats span{padding:0 9px}
+  .fl{display:none}
+  .toggle span{display:none}
+  .toggle::after{content:"2026";font-size:12px}
+  .fact{grid-column:1/-1;padding:18px 0}
+  .lay-lead{grid-template-rows:240px 120px 120px}
+  .lay-3,.v-third .lay-3{grid-template-columns:1fr 1fr;grid-template-rows:220px 120px}
+  .lay-3 figure:first-child{grid-row:auto;grid-column:1/3}
+  .lay-4{grid-template-rows:220px 90px}
+  .lay-2{grid-template-rows:170px}
+  .lay-1{grid-template-rows:250px}
+  .lay-tall{grid-template-rows:340px}
+  .lay-strip{grid-template-columns:repeat(3,1fr);grid-template-rows:90px}
+  .lay-strip figure:nth-child(n+4){display:none}
+  footer ol{columns:1}
+  .lb .stage{padding:56px 6px 6px}
+  .lb .pv,.lb .nx{top:auto;bottom:-60px;display:none}
+}
+@media (prefers-reduced-motion:reduce){.story{opacity:1;transform:none;transition:none}.ph img{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="topbar"><span id="today">TP.HCM</span><span class="r"><b>Số đặc biệt</b> · Mùa Giáng sinh 2026</span></div>
+  <div class="mast">
+    <div class="kick">Album ảnh · Sài Gòn lên đèn</div>
+    <h1>Thánh Đường <i>Mùa Noel</i></h1>
+    <p class="sub">Những nhà thờ lớn và lộng lẫy nhất TP.HCM trong mùa Giáng sinh, qua ống kính báo chí. Bấm vào ảnh để xem lớn và mở bài gốc.</p>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<nav class="filters" aria-label="Lọc theo quận">
+  <div class="wrap">
+    <span class="fl">Quận</span>
+    <div class="chips" id="chips" role="tablist"></div>
+    <label class="toggle" title="Chỉ hiện nhà thờ đã có ảnh mùa Noel 2026"><input type="checkbox" id="only26"><span>Chỉ ảnh Noel 2026</span></label>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="paper" id="paper"></section>
+</main>
+
+<footer class="wrap">
+  <div class="cols">
+    <div>
+      <h4>Về album này</h4>
+      <p>Ảnh không lưu trên trang này: mỗi ảnh hiển thị trực tiếp từ link gốc của báo hoặc Wikimedia Commons, kèm tên báo, ngày đăng và đường dẫn tới bài viết. Bản quyền ảnh thuộc tác giả và cơ quan báo chí. Ảnh từ Wikimedia Commons ghi tác giả và giấy phép bên cạnh.</p>
+      <p>Mùa Noel 2026 mới bắt đầu, báo chí hiện mới đăng ảnh của một vài nhà thờ ở trung tâm. Những nhà thờ khác đang dùng ảnh của mùa gần nhất có trên báo, có ghi rõ năm trên nhãn từng bài. Quận ghi theo địa giới cũ cho dễ tìm; phường mới chỉ ghi khi nguồn báo có ghi.</p>
+    </div>
+    <div>
+      <h4>Nguồn</h4>
+      <ol id="srcList"></ol>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh">
+  <div class="stage" id="lbStage">
+    <span class="cnt" id="lbCnt"></span>
+    <img id="lbImg" alt="">
+    <button class="x" id="lbX" aria-label="Đóng">✕</button>
+    <button class="pv" id="lbP" aria-label="Ảnh trước">‹</button>
+    <button class="nx" id="lbN" aria-label="Ảnh sau">›</button>
+  </div>
+  <div class="meta"><div class="t" id="lbT"></div><div class="c" id="lbC"></div><div class="s" id="lbS"></div></div>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  var S = window.SOURCES, C = window.CHURCHES.slice();
+  /* order: 2026 first, then more photos */
+  C.sort(function(a,b){ return (b.season===2026)-(a.season===2026) || b.photos.length-a.photos.length; });
+
+  function prox(src,w){
+    return "https://images.weserv.nl/?url="+encodeURIComponent(src.replace(/^https?:\/\//,""))+"&w="+w+"&output=webp&q=74&we";
+  }
+  function fmtDate(d){ if(!d) return ""; var p=d.split("-"); return p[2]+"/"+p[1]+"/"+p[0]; }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+  function badge(c){
+    if(c.season===2026) return '<span class="badge y26">Ảnh Noel 2026</span>';
+    if(c.season) return '<span class="badge old">Ảnh Noel '+c.season+'</span>';
+    return '<span class="badge arch">Ảnh kiến trúc</span>';
+  }
+
+  /* today in Vietnamese */
+  var d=new Date(), wd=["Chủ nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"][d.getDay()];
+  document.getElementById("today").textContent = wd+", "+("0"+d.getDate()).slice(-2)+"."+("0"+(d.getMonth()+1)).slice(-2)+"."+d.getFullYear()+" · TP.HCM";
+
+  var nPhotos=C.reduce(function(s,c){return s+c.photos.length;},0);
+  var n26=C.filter(function(c){return c.season===2026;}).length;
+  var districts=[]; C.forEach(function(c){ if(districts.indexOf(c.district)<0) districts.push(c.district); });
+  var order=["Quận 1","Quận 3","Quận 4","Quận 5","Quận 8","Quận 10","Bình Thạnh","Bình Tân","Tân Phú","TP Thủ Đức","Bà Rịa – Vũng Tàu cũ"];
+  function rank(x){ var i=order.indexOf(x); return i<0?99:i; }
+  districts.sort(function(a,b){ return rank(a)-rank(b); });
+  document.getElementById("stats").innerHTML =
+    '<span><b>'+C.length+'</b>nhà thờ</span><span><b>'+nPhotos+'</b>ảnh</span><span><b>'+districts.length+'</b>quận</span><span><b>'+n26+'</b>đã có ảnh 2026</span>';
+
+  /* sources list */
+  document.getElementById("srcList").innerHTML = S.map(function(s){
+    return '<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.name)+'</a>'+(s.date?' · '+fmtDate(s.date):'')+'</li>';
+  }).join("");
+
+  /* chips */
+  var state={d:"all",only26:false};
+  try{ var h=decodeURIComponent(location.hash.slice(1)); if(h && districts.indexOf(h)>=0) state.d=h; }catch(e){}
+  var chips=document.getElementById("chips");
+  function renderChips(){
+    var list=[["all","Tất cả",C.length]].concat(districts.map(function(x){ return [x,x,C.filter(function(c){return c.district===x;}).length]; }));
+    chips.innerHTML=list.map(function(it){
+      return '<button class="chip'+(state.d===it[0]?' on':'')+'" data-d="'+esc(it[0])+'" role="tab" aria-selected="'+(state.d===it[0])+'">'+esc(it[1])+'<small>'+it[2]+'</small></button>';
+    }).join("");
+  }
+  chips.addEventListener("click",function(e){
+    var b=e.target.closest(".chip"); if(!b) return;
+    state.d=b.getAttribute("data-d");
+    try{ history.replaceState(null,"",state.d==="all"?location.pathname:"#"+encodeURIComponent(state.d)); }catch(e2){}
+    renderChips(); render();
+    window.scrollTo({top:document.querySelector(".filters").offsetTop,behavior:"smooth"});
+    b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
+  });
+  document.getElementById("only26").addEventListener("change",function(){ state.only26=this.checked; render(); });
+
+  /* layout plan for the newspaper grid */
+  var FACTS=[
+    {big:"1.000 km",lbl:"dây đèn LED phủ kín Nhà thờ Đức Bà mùa Noel 2026",who:"Tuổi Trẻ, 8/12/2026",d:"Quận 1"},
+    {big:"360°",lbl:"cây thông hồng trên cao ở Mạc Ty Nho xoay không ngừng",who:"Thanh Niên, 7/12/2026",d:"Quận 1"},
+    {big:"150",lbl:"năm khánh thành Nhà thờ Tân Định, có 3D mapping tối 16/12",who:"Tiền Phong, 12/2026",d:"Quận 3"},
+    {big:"4 km",lbl:"đường Phạm Thế Hiển, năm giáo xứ nối nhau thành xóm đạo lớn nhất thành phố",who:"Kinh tế Sài Gòn",d:"Quận 8"},
+    {big:"25 m",lbl:"cây thông giữa sân nhà thờ đá Thánh Phaolô, Noel 2025",who:"VietNamNet, 12/2025",d:"Bình Tân"}
+  ];
+  var QUOTE={t:"“Năm nay làm đẹp và lung linh quá.”",w:"Bà Chuyển, hơn 50 năm đi lễ ở Mạc Ty Nho · Tiền Phong",d:"Quận 1"};
+
+  function layoutFor(v,n){
+    if(v==="v-lead") return n>=7?"lay-lead":(n>=4?"lay-4":(n>=3?"lay-3":(n===2?"lay-2":"lay-1")));
+    if(v==="v-third") return n>=3?"lay-3":(n===2?"lay-2":"lay-tall");
+    if(v==="v-full") return n>=4?"lay-lead":(n>=3?"lay-3":(n===2?"lay-2":"lay-1"));
+    if(n>=4) return v==="v-wide"?"lay-3":"lay-4";
+    if(n===3) return "lay-3"; if(n===2) return "lay-2"; return "lay-1";
+  }
+  function shown(v,n){
+    if(v==="v-lead") return Math.min(n, n>=7?5:4);
+    if(v==="v-full") return Math.min(n, n>=4?5:3);
+    if(v==="v-half" && n>=4) return 4;
+    return Math.min(n, 3);
+  }
+  function storyHTML(c,i,v){
+    var first=v==="v-lead", n=c.photos.length, k=shown(v,n), lay=layoutFor(v,n);
+    if(lay==="lay-lead" && k<5) lay="lay-4";
+    var bigW = (v==="v-lead"||v==="v-full")?1400:(v==="v-wide"||v==="v-half"?1000:760);
+    var figs="";
+    for(var j=0;j<k;j++){
+      var p=c.photos[j], w=j===0?bigW:520, more=(j===k-1 && n>k)?'<span class="n">+'+(n-k)+' ảnh</span>':"";
+      figs+='<figure data-c="'+c.id+'" data-i="'+j+'"><img loading="'+(first?"eager":"lazy")+'" decoding="async" referrerpolicy="no-referrer" alt="'+esc(p[1])+'" data-src="'+esc(p[0])+'" src="'+esc(prox(p[0],w))+'">'+more+'</figure>';
+    }
+    var strip="";
+    if(v==="v-lead" && n>k){
+      strip='<div class="ph lay-strip">';
+      for(var q=k;q<Math.min(n,k+5);q++){ var pp=c.photos[q];
+        strip+='<figure data-c="'+c.id+'" data-i="'+q+'"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="'+esc(pp[1])+'" data-src="'+esc(pp[0])+'" src="'+esc(prox(pp[0],400))+'">'+(q===Math.min(n,k+5)-1 && n>k+5?'<span class="n">+'+(n-k-5)+'</span>':'')+'</figure>'; }
+      strip+='</div>';
+    }
+    var used={}; c.photos.forEach(function(p){ used[p[2]]=1; });
+    var srcs=Object.keys(used).map(function(ix){ var s=S[ix]; return '<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.name)+'</a>'+(s.date?' ('+fmtDate(s.date)+')':''); }).join(" · ");
+    return '<article class="story '+v+'" id="'+c.id+'">'+
+      '<div class="kicker"><span>'+esc(c.district)+'</span>'+(c.ward?'<span class="dot"></span><span class="ward">'+esc(c.ward)+'</span>':'')+badge(c)+'</div>'+
+      '<h2>'+esc(c.name)+'</h2>'+(c.alt?'<p class="alt">'+esc(c.alt)+'</p>':'')+
+      '<h3>'+esc(c.headline)+'</h3>'+
+      (v==="v-lead"?'':'<div class="ph '+lay+'">'+figs+'</div><p class="caption">'+esc(c.photos[0][1])+'</p>')+
+      '<p class="deck">'+esc(c.deck)+'</p>'+
+      (v==="v-lead"?'<div class="ph '+lay+'">'+figs+'</div>'+strip+'<p class="caption">'+esc(c.photos[0][1])+'</p>':'')+
+      (c.address?'<div class="addr">📍 '+esc(c.address)+(c.ward?', '+esc(c.ward):'')+'</div>':'')+
+      '<div class="src">Ảnh: '+srcs+'</div>'+
+    '</article>';
+  }
+
+  var paper=document.getElementById("paper"), io=null;
+  function render(){
+    var list=C.filter(function(c){ return (state.d==="all"||c.district===state.d) && (!state.only26||c.season===2026); });
+    if(!list.length){ paper.innerHTML='<div class="empty">Quận này chưa có nhà thờ nào có ảnh mùa Noel 2026. Bỏ chọn “Chỉ ảnh Noel 2026” để xem ảnh các mùa trước.</div>'; return; }
+    var facts=FACTS.filter(function(f){ return state.d==="all"||f.d===state.d; });
+    /* sequence after the lead: stories with fact boxes woven in */
+    var seq=[], fi=0;
+    list.slice(1).forEach(function(c,i){
+      seq.push({c:c});
+      if((i===1||i===6||i===10||i===14) && facts[fi]) seq.push({f:facts[fi++]});
+    });
+    if(list.length===1 && facts[fi]) seq.push({f:facts[fi++]});
+    /* pack into rows of 12 columns so the page never shows holes */
+    var P=[[8,4],[4,4,4],[6,6],[4,8],[4,4,4],[6,6]], rows=[], k=0, pi=0;
+    while(k<seq.length){
+      var pat=P[pi++%P.length], left=seq.length-k;
+      if(left<pat.length) pat=left===1?[12]:(left===2?[6,6]:[4,4,4]);
+      rows.push(pat.map(function(sp){
+        if(sp!==4 && seq[k].f && seq[k+1] && !seq[k+1].f){ var t=seq[k]; seq[k]=seq[k+1]; seq[k+1]=t; }
+        return {it:seq[k++],sp:sp};
+      }));
+    }
+    var html=storyHTML(list[0],0,"v-lead"), quoteDone=state.d!=="all", n=0;
+    rows.forEach(function(r,ri){
+      r.forEach(function(x){
+        var v={8:"v-wide",4:"v-third",6:"v-half",12:"v-full"}[x.sp];
+        html+= x.it.f ? factHTML(x.it.f,v) : storyHTML(x.it.c,++n,v);
+      });
+      if(ri===1 && !quoteDone){ html+='<blockquote class="quote">'+esc(QUOTE.t)+'<small>'+esc(QUOTE.w)+'</small></blockquote>'; quoteDone=true; }
+    });
+    paper.innerHTML=html;
+    paper.querySelectorAll("img").forEach(hookImg);
+    reveal();
+  }
+  function factHTML(f,v){ return '<aside class="fact story '+(v||'')+'"><div class="big">'+esc(f.big)+'</div><div class="lbl">'+esc(f.lbl)+'</div><div class="who">'+esc(f.who)+'</div></aside>'; }
+  function hookImg(img){
+    function ok(){ img.classList.add("ok"); }
+    if(img.complete && img.naturalWidth) ok(); else img.addEventListener("load",ok);
+    img.addEventListener("error",function(){
+      if(!img.dataset.fb){ img.dataset.fb=1; img.src=img.getAttribute("data-src"); }
+      else { var f=img.closest("figure"); if(f) f.classList.add("err"); }
+    });
+  }
+  function reveal(){
+    var els=paper.querySelectorAll(".story");
+    if(!("IntersectionObserver" in window)){ els.forEach(function(e){e.classList.add("in");}); return; }
+    if(io) io.disconnect();
+    io=new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target);} }); },{rootMargin:"0px 0px -6% 0px"});
+    els.forEach(function(e){ io.observe(e); });
+  }
+
+  /* lightbox */
+  var lb=document.getElementById("lb"), lbImg=document.getElementById("lbImg"), cur={c:null,i:0};
+  function byId(id){ for(var i=0;i<C.length;i++) if(C[i].id===id) return C[i]; }
+  function show(){
+    var c=cur.c, p=c.photos[cur.i], s=S[p[2]];
+    lbImg.style.opacity=0; lbImg.dataset.fb="";
+    lbImg.onload=function(){ lbImg.style.opacity=1; };
+    lbImg.onerror=function(){ if(!lbImg.dataset.fb){ lbImg.dataset.fb=1; lbImg.src=p[0]; } };
+    lbImg.src=prox(p[0], Math.min(2000, Math.round(window.innerWidth*(window.devicePixelRatio||1))));
+    lbImg.alt=p[1];
+    document.getElementById("lbCnt").textContent=(cur.i+1)+" / "+c.photos.length;
+    document.getElementById("lbT").textContent=c.name+" · "+c.district;
+    document.getElementById("lbC").textContent=p[1];
+    document.getElementById("lbS").innerHTML='Nguồn: <a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.name)+(s.date?', '+fmtDate(s.date):'')+' ↗</a> · <a href="'+esc(p[0])+'" target="_blank" rel="noopener">Ảnh gốc ↗</a>';
+    var nx=c.photos[(cur.i+1)%c.photos.length]; (new Image()).src=prox(nx[0],1600);
+  }
+  function open(id,i){ cur.c=byId(id); cur.i=i; lb.classList.add("on"); document.body.style.overflow="hidden"; show(); }
+  function close(){ lb.classList.remove("on"); document.body.style.overflow=""; lbImg.src=""; }
+  function step(d){ var n=cur.c.photos.length; cur.i=(cur.i+d+n)%n; show(); }
+  paper.addEventListener("click",function(e){ var f=e.target.closest("figure[data-c]"); if(f) open(f.getAttribute("data-c"),+f.getAttribute("data-i")); });
+  document.getElementById("lbX").onclick=close;
+  document.getElementById("lbP").onclick=function(e){ e.stopPropagation(); step(-1); };
+  document.getElementById("lbN").onclick=function(e){ e.stopPropagation(); step(1); };
+  document.getElementById("lbStage").addEventListener("click",function(e){ if(e.target===this) close(); });
+  document.addEventListener("keydown",function(e){ if(!lb.classList.contains("on")) return; if(e.key==="Escape") close(); if(e.key==="ArrowRight") step(1); if(e.key==="ArrowLeft") step(-1); });
+  var tx=null; lb.addEventListener("touchstart",function(e){ tx=e.touches[0].clientX; },{passive:true});
+  lb.addEventListener("touchend",function(e){ if(tx===null) return; var dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50) step(dx<0?1:-1); tx=null; });
+
+  renderChips(); render();
+  window.__album={count:C.length,photos:nPhotos};
+})();
+</script>
+</body>
+</html>

@@ -368,3 +368,12 @@ Làm theo brief "Sing Your Xmas Tree" bản 1.0 (15/12/2026). Smart TV ở văn 
 - **Logo VML:** brief yêu cầu dùng đúng hai ảnh logo do chủ dự án cung cấp, nhưng hai ảnh đó chưa được gửi. Đặt `vml-wordmark.png` và `vml-symbol.png` vào `public/vmlXmas/assets/` (xem `assets/README.txt`); khi chưa có, chỗ logo để trống và tuyết chỉ là hạt chấm.
 - **Thử trên máy:** nạp migration vào Postgres (pglite) rồi gọi `handle(req, sql)`; micro giả bằng Chrome `--use-fake-device-for-media-stream --use-file-for-fake-audio-capture=file.wav`.
 - (vmlXmas lần 2) Màn TV bớt chữ: bỏ dòng "GIÁNG SINH 2026" dưới tiêu đề, dòng phụ dưới bộ đếm, chữ "Quét để góp giọng" và "cây số" trong hàng cây (vẫn giữ ở màn giới thiệu cây mới). Lời chúc trong hàng chỉ hiện ở cây gần giữa màn hình, mờ dần khi cây trôi đi. Mã QR chuyển sang góc dưới trái (`left: 1.2vw`), nhỏ đi 20%; nút "Phóng to mã" chỉ hiện cùng các nút điều khiển khi có thao tác.
+
+## /NhaThoNoel/ – album "Thánh Đường Mùa Noel" (18/12/2026)
+
+Trang kiểu báo in, 18 nhà thờ lớn ở TP.HCM, lọc theo quận (địa giới cũ), nút "Chỉ ảnh Noel 2026".
+
+- Ảnh không lưu trên site. Mỗi ảnh lấy thẳng từ link gốc của báo hoặc Wikimedia Commons, có tên báo, ngày và link bài gốc.
+- Ảnh được thu nhỏ qua `images.weserv.nl` cho nhẹ; nếu proxy lỗi thì trang tự dùng link gốc.
+- Dữ liệu ở `public/NhaThoNoel/data.js`: `SOURCES` (bài báo) và `CHURCHES` (mỗi ảnh là `[linkẢnh, chúThích, sốNguồn]`, `season` = năm của ảnh, 0 = ảnh kiến trúc).
+- Thêm nhà thờ hoặc ảnh mới: chỉ sửa `data.js`, bố cục tự xếp lại.
