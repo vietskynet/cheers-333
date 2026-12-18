@@ -371,7 +371,7 @@ Làm theo brief "Sing Your Xmas Tree" bản 1.0 (15/12/2026). Smart TV ở văn 
 
 ## /NhaThoNoel/ – album "Thánh Đường Mùa Noel" (18/12/2026)
 
-Trang kiểu báo in, 18 nhà thờ lớn ở TP.HCM, lọc theo quận (địa giới cũ), nút "Chỉ ảnh Noel 2026".
+Trang kiểu báo in, chỉ ảnh mùa Noel 2026 (báo chí và ảnh người dùng Google Maps), lọc theo quận (địa giới cũ). Nhà thờ chưa có ảnh 2026 nằm trong `PENDING`.
 
 - Ảnh không lưu trên site. Mỗi ảnh lấy thẳng từ link gốc của báo hoặc Wikimedia Commons, có tên báo, ngày và link bài gốc.
 - Ảnh được thu nhỏ qua `images.weserv.nl` cho nhẹ; nếu proxy lỗi thì trang tự dùng link gốc.

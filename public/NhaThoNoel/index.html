@@ -172,7 +172,7 @@ footer li{break-inside:avoid;margin-bottom:3px}
   <div class="mast">
     <div class="kick">Album ảnh · Sài Gòn lên đèn</div>
     <h1>Thánh Đường <i>Mùa Noel</i></h1>
-    <p class="sub">Những nhà thờ lớn và lộng lẫy nhất TP.HCM trong mùa Giáng sinh, qua ống kính báo chí. Bấm vào ảnh để xem lớn và mở bài gốc.</p>
+    <p class="sub">Những nhà thờ lớn ở TP.HCM trong mùa Giáng sinh 2026, chỉ ảnh mới chụp tháng 12, từ báo chí và người đi xem. Bấm vào ảnh để xem lớn và mở nguồn gốc.</p>
   </div>
   <div class="stats" id="stats"></div>
 </header>
@@ -181,7 +181,6 @@ footer li{break-inside:avoid;margin-bottom:3px}
   <div class="wrap">
     <span class="fl">Quận</span>
     <div class="chips" id="chips" role="tablist"></div>
-    <label class="toggle" title="Chỉ hiện nhà thờ đã có ảnh mùa Noel 2026"><input type="checkbox" id="only26"><span>Chỉ ảnh Noel 2026</span></label>
   </div>
 </nav>
 
@@ -193,8 +192,9 @@ footer li{break-inside:avoid;margin-bottom:3px}
   <div class="cols">
     <div>
       <h4>Về album này</h4>
-      <p>Ảnh không lưu trên trang này: mỗi ảnh hiển thị trực tiếp từ link gốc của báo hoặc Wikimedia Commons, kèm tên báo, ngày đăng và đường dẫn tới bài viết. Bản quyền ảnh thuộc tác giả và cơ quan báo chí. Ảnh từ Wikimedia Commons ghi tác giả và giấy phép bên cạnh.</p>
-      <p>Mùa Noel 2026 mới bắt đầu, báo chí hiện mới đăng ảnh của một vài nhà thờ ở trung tâm. Những nhà thờ khác đang dùng ảnh của mùa gần nhất có trên báo, có ghi rõ năm trên nhãn từng bài. Quận ghi theo địa giới cũ cho dễ tìm; phường mới chỉ ghi khi nguồn báo có ghi.</p>
+      <p>Chỉ dùng ảnh mùa Giáng sinh 2026, chụp từ đầu tháng 12. Ảnh không lưu trên trang này: mỗi ảnh hiển thị trực tiếp từ link gốc, gồm ảnh báo chí và ảnh người đi xem đăng trong phần đánh giá trên Google Maps. Ngày của ảnh Google Maps là ngày ước tính từ thời điểm đăng. Bản quyền ảnh thuộc tác giả.</p>
+      <p>Quận ghi theo địa giới cũ cho dễ tìm; phường mới chỉ ghi khi nguồn có ghi.</p>
+      <p id="pending"></p>
     </div>
     <div>
       <h4>Nguồn</h4>
@@ -219,18 +219,17 @@ footer li{break-inside:avoid;margin-bottom:3px}
 (function(){
   var S = window.SOURCES, C = window.CHURCHES.slice();
   /* order: 2026 first, then more photos */
-  C.sort(function(a,b){ return (b.season===2026)-(a.season===2026) || b.photos.length-a.photos.length; });
+  /* keep the order of data.js (Đức Bà first) */
 
+  function isG(src){ return src.indexOf("googleusercontent.com")>0; }
+  function orig(src){ return isG(src)? src+"=w2000" : src; }
   function prox(src,w){
+    if(isG(src)) return src+"=w"+w;
     return "https://images.weserv.nl/?url="+encodeURIComponent(src.replace(/^https?:\/\//,""))+"&w="+w+"&output=webp&q=74&we";
   }
   function fmtDate(d){ if(!d) return ""; var p=d.split("-"); return p[2]+"/"+p[1]+"/"+p[0]; }
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
-  function badge(c){
-    if(c.season===2026) return '<span class="badge y26">Ảnh Noel 2026</span>';
-    if(c.season) return '<span class="badge old">Ảnh Noel '+c.season+'</span>';
-    return '<span class="badge arch">Ảnh kiến trúc</span>';
-  }
+  function badge(c){ return '<span class="badge y26">Noel 2026</span>'; }
 
   /* today in Vietnamese */
   var d=new Date(), wd=["Chủ nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"][d.getDay()];
@@ -239,12 +238,13 @@ footer li{break-inside:avoid;margin-bottom:3px}
   var nPhotos=C.reduce(function(s,c){return s+c.photos.length;},0);
   var n26=C.filter(function(c){return c.season===2026;}).length;
   var districts=[]; C.forEach(function(c){ if(districts.indexOf(c.district)<0) districts.push(c.district); });
-  var order=["Quận 1","Quận 3","Quận 4","Quận 5","Quận 8","Quận 10","Bình Thạnh","Bình Tân","Tân Phú","TP Thủ Đức","Bà Rịa – Vũng Tàu cũ"];
+  var order=["Quận 1","Quận 3","Quận 8","Phú Nhuận","Gò Vấp","Bình Tân","Bà Rịa – Vũng Tàu cũ"];
   function rank(x){ var i=order.indexOf(x); return i<0?99:i; }
   districts.sort(function(a,b){ return rank(a)-rank(b); });
   document.getElementById("stats").innerHTML =
-    '<span><b>'+C.length+'</b>nhà thờ</span><span><b>'+nPhotos+'</b>ảnh</span><span><b>'+districts.length+'</b>quận</span><span><b>'+n26+'</b>đã có ảnh 2026</span>';
+    '<span><b>'+C.length+'</b>nhà thờ</span><span><b>'+nPhotos+'</b>ảnh</span><span><b>'+districts.length+'</b>quận</span><span><b>12/2026</b>ảnh mới chụp</span>';
 
+  if(window.PENDING&&window.PENDING.length) document.getElementById("pending").innerHTML="<b>Đang chờ ảnh mùa 2026:</b> nhà thờ "+window.PENDING.map(esc).join(", ")+". Sẽ bổ sung khi có ảnh mới.";
   /* sources list */
   document.getElementById("srcList").innerHTML = S.map(function(s){
     return '<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.name)+'</a>'+(s.date?' · '+fmtDate(s.date):'')+'</li>';
@@ -268,15 +268,13 @@ footer li{break-inside:avoid;margin-bottom:3px}
     window.scrollTo({top:document.querySelector(".filters").offsetTop,behavior:"smooth"});
     b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
   });
-  document.getElementById("only26").addEventListener("change",function(){ state.only26=this.checked; render(); });
 
   /* layout plan for the newspaper grid */
   var FACTS=[
     {big:"1.000 km",lbl:"dây đèn LED phủ kín Nhà thờ Đức Bà mùa Noel 2026",who:"Tuổi Trẻ, 8/12/2026",d:"Quận 1"},
     {big:"360°",lbl:"cây thông hồng trên cao ở Mạc Ty Nho xoay không ngừng",who:"Thanh Niên, 7/12/2026",d:"Quận 1"},
     {big:"150",lbl:"năm khánh thành Nhà thờ Tân Định, có 3D mapping tối 16/12",who:"Tiền Phong, 12/2026",d:"Quận 3"},
-    {big:"4 km",lbl:"đường Phạm Thế Hiển, năm giáo xứ nối nhau thành xóm đạo lớn nhất thành phố",who:"Kinh tế Sài Gòn",d:"Quận 8"},
-    {big:"25 m",lbl:"cây thông giữa sân nhà thờ đá Thánh Phaolô, Noel 2025",who:"VietNamNet, 12/2025",d:"Bình Tân"}
+    {big:"4 km",lbl:"đường Phạm Thế Hiển, năm giáo xứ nối nhau thành xóm đạo lớn nhất thành phố",who:"Kinh tế Sài Gòn",d:"Quận 8"}
   ];
   var QUOTE={t:"“Năm nay làm đẹp và lung linh quá.”",w:"Bà Chuyển, hơn 50 năm đi lễ ở Mạc Ty Nho · Tiền Phong",d:"Quận 1"};
 
@@ -300,13 +298,13 @@ footer li{break-inside:avoid;margin-bottom:3px}
     var figs="";
     for(var j=0;j<k;j++){
       var p=c.photos[j], w=j===0?bigW:520, more=(j===k-1 && n>k)?'<span class="n">+'+(n-k)+' ảnh</span>':"";
-      figs+='<figure data-c="'+c.id+'" data-i="'+j+'"><img loading="'+(first?"eager":"lazy")+'" decoding="async" referrerpolicy="no-referrer" alt="'+esc(p[1])+'" data-src="'+esc(p[0])+'" src="'+esc(prox(p[0],w))+'">'+more+'</figure>';
+      figs+='<figure data-c="'+c.id+'" data-i="'+j+'"><img loading="'+(first?"eager":"lazy")+'" decoding="async" referrerpolicy="no-referrer" alt="'+esc(p[1])+'" data-src="'+esc(orig(p[0]))+'" src="'+esc(prox(p[0],w))+'">'+more+'</figure>';
     }
     var strip="";
     if(v==="v-lead" && n>k){
       strip='<div class="ph lay-strip">';
       for(var q=k;q<Math.min(n,k+5);q++){ var pp=c.photos[q];
-        strip+='<figure data-c="'+c.id+'" data-i="'+q+'"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="'+esc(pp[1])+'" data-src="'+esc(pp[0])+'" src="'+esc(prox(pp[0],400))+'">'+(q===Math.min(n,k+5)-1 && n>k+5?'<span class="n">+'+(n-k-5)+'</span>':'')+'</figure>'; }
+        strip+='<figure data-c="'+c.id+'" data-i="'+q+'"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="'+esc(pp[1])+'" data-src="'+esc(orig(pp[0]))+'" src="'+esc(prox(pp[0],400))+'">'+(q===Math.min(n,k+5)-1 && n>k+5?'<span class="n">+'+(n-k-5)+'</span>':'')+'</figure>'; }
       strip+='</div>';
     }
     var used={}; c.photos.forEach(function(p){ used[p[2]]=1; });
@@ -325,8 +323,8 @@ footer li{break-inside:avoid;margin-bottom:3px}
 
   var paper=document.getElementById("paper"), io=null;
   function render(){
-    var list=C.filter(function(c){ return (state.d==="all"||c.district===state.d) && (!state.only26||c.season===2026); });
-    if(!list.length){ paper.innerHTML='<div class="empty">Quận này chưa có nhà thờ nào có ảnh mùa Noel 2026. Bỏ chọn “Chỉ ảnh Noel 2026” để xem ảnh các mùa trước.</div>'; return; }
+    var list=C.filter(function(c){ return (state.d==="all"||c.district===state.d); });
+    if(!list.length){ paper.innerHTML='<div class="empty">Chưa có ảnh mùa Noel 2026.</div>'; return; }
     var facts=FACTS.filter(function(f){ return state.d==="all"||f.d===state.d; });
     /* sequence after the lead: stories with fact boxes woven in */
     var seq=[], fi=0;
@@ -381,13 +379,13 @@ footer li{break-inside:avoid;margin-bottom:3px}
     var c=cur.c, p=c.photos[cur.i], s=S[p[2]];
     lbImg.style.opacity=0; lbImg.dataset.fb="";
     lbImg.onload=function(){ lbImg.style.opacity=1; };
-    lbImg.onerror=function(){ if(!lbImg.dataset.fb){ lbImg.dataset.fb=1; lbImg.src=p[0]; } };
+    lbImg.onerror=function(){ if(!lbImg.dataset.fb){ lbImg.dataset.fb=1; lbImg.src=orig(p[0]); } };
     lbImg.src=prox(p[0], Math.min(2000, Math.round(window.innerWidth*(window.devicePixelRatio||1))));
     lbImg.alt=p[1];
     document.getElementById("lbCnt").textContent=(cur.i+1)+" / "+c.photos.length;
     document.getElementById("lbT").textContent=c.name+" · "+c.district;
     document.getElementById("lbC").textContent=p[1];
-    document.getElementById("lbS").innerHTML='Nguồn: <a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.name)+(s.date?', '+fmtDate(s.date):'')+' ↗</a> · <a href="'+esc(p[0])+'" target="_blank" rel="noopener">Ảnh gốc ↗</a>';
+    document.getElementById("lbS").innerHTML='Nguồn: <a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.name)+(s.date?', '+fmtDate(s.date):'')+' ↗</a> · <a href="'+esc(orig(p[0]))+'" target="_blank" rel="noopener">Ảnh gốc ↗</a>';
     var nx=c.photos[(cur.i+1)%c.photos.length]; (new Image()).src=prox(nx[0],1600);
   }
   function open(id,i){ cur.c=byId(id); cur.i=i; lb.classList.add("on"); document.body.style.overflow="hidden"; show(); }

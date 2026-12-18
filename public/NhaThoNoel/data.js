@@ -1,8 +1,8 @@
-/* Album Nhà thờ Noel TP.HCM — dữ liệu ảnh.
-   Ảnh không tải về máy chủ của mình: mỗi ảnh lấy thẳng từ link gốc của báo
-   (hoặc Wikimedia Commons), kèm tên báo, ngày đăng và link bài gốc.
-   Muốn thêm ảnh: thêm 1 dòng [linkẢnh, chúThích, sốNguồn] vào "photos"
-   của nhà thờ, và thêm nguồn vào SOURCES nếu chưa có. */
+/* Album Nhà thờ Noel TP.HCM — chỉ ảnh mùa Giáng sinh 2026.
+   Ảnh không lưu trên site: lấy thẳng từ link gốc của báo hoặc ảnh người dùng đăng
+   trên Google Maps, kèm tên nguồn, ngày và link. Ngày ảnh Google Maps là ngày ước
+   tính từ "x ngày trước" lúc lấy (18/12/2026).
+   Thêm ảnh: thêm [linkẢnh, chúThích, sốNguồn] vào "photos". */
 
 window.SOURCES = [
   /* 0 */ { name: "Tuổi Trẻ", date: "2026-12-08", url: "https://tuoitre.vn/nha-tho-duc-ba-sai-gon-thap-sang-1-trieu-met-den-led-mo-den-xuyen-giang-sinh-100261208133240628.htm" },
@@ -11,26 +11,23 @@ window.SOURCES = [
   /* 3 */ { name: "CafeBiz", date: "2026-12-10", url: "https://cafebiz.vn/ba-nha-tho-noi-tieng-o-trung-tam-tphcm-ruc-sang-don-giang-sinh-2026-176261210114407592.chn" },
   /* 4 */ { name: "Thanh Niên", date: "2026-12-07", url: "https://thanhnien.vn/nha-tho-o-trung-tam-tphcm-don-giang-sinh-voi-cay-thong-hong-xoay-360-do-185261207001044093.htm" },
   /* 5 */ { name: "Tuổi Trẻ", date: "2026-12-09", url: "https://tuoitre.vn/nhung-diem-check-in-giang-sinh-som-khong-the-bo-qua-o-tphcm-100261209064319982.htm" },
-  /* 6 */ { name: "Tuổi Trẻ", date: "2025-12-18", url: "https://tuoitre.vn/ngam-loat-nha-tho-lung-linh-diem-check-in-sieu-hot-mua-giang-sinh-nam-nay-20251218195324745.htm" },
-  /* 7 */ { name: "VietNamNet", date: "2025-12-24", url: "https://vietnamnet.vn/en/churches-in-ho-chi-minh-city-transform-into-christmas-wonderlands-2475369.html" },
-  /* 8 */ { name: "Báo Lâm Đồng", date: "2025-12-24", url: "https://baolamdong.vn/tphcm-kham-pha-5-nha-tho-ruc-ro-nhat-mua-giang-sinh-2025-413120.html" },
-  /* 9 */ { name: "VnExpress", date: "2024-12-16", url: "https://vnexpress.net/6-nha-tho-nen-ghe-tham-dip-giang-sinh-o-tp-hcm-4828269.html" },
-  /* 10 */ { name: "Tuổi Trẻ (Mực Tím)", date: "2024-11-28", url: "https://muctim.tuoitre.vn/nha-tho-xom-dao-o-tphcm-trang-tri-don-giang-sinh-10124112815023501.htm" },
-  /* 11 */ { name: "VietNamNet", date: "2025-12-23", url: "https://vietnamnet.vn/loat-nha-tho-o-tphcm-ruc-ro-anh-den-truoc-giang-sinh-nuom-nuop-nguoi-check-in-2475030.html" },
-  /* 12 */ { name: "VnExpress", date: "2020-12-23", url: "https://vnexpress.net/nha-tho-lau-doi-nhat-vung-dat-thu-duc-4210103.html" },
-  /* 13 */ { name: "Người Lao Động (qua Việt Báo)", date: "2025-12-24", url: "https://vietbao.vn/ron-rang-khong-khi-don-giang-sinh-tren-khap-moi-mien-577458.html" },
-  /* 14 */ { name: "VietNamNet", date: "2025-12-24", url: "https://vietnamnet.vn/en/southern-vietnam-s-most-instagrammable-christmas-spots-are-churches-this-year-2475533.html" },
-  /* 15 */ { name: "Wikimedia Commons · Trung geo · CC0", date: "2022-05-24", url: "https://commons.wikimedia.org/wiki/File:Cha_Tam_Church.jpg" },
-  /* 16 */ { name: "Wikimedia Commons · Bùi Thụy Đào Nguyên · CC0", date: "", url: "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_Cha_Tam_(Ch%E1%BB%A3_L%E1%BB%9Bn).jpg" },
-  /* 17 */ { name: "Wikimedia Commons · Gary Todd · CC0", date: "2013-09-30", url: "https://commons.wikimedia.org/wiki/File:Cho_Quan_Parish_Roman_Catholic_Church_(10018216946).jpg" },
-  /* 18 */ { name: "Wikimedia Commons · Prof MK · CC BY-SA 4.0", date: "2020-03-15", url: "https://commons.wikimedia.org/wiki/File:Goc_chup_ngang_Nha_tho_Cho_Quan_2020.jpg" },
-  /* 19 */ { name: "Wikimedia Commons · Akira2112 · CC BY 4.0", date: "2025-04-20", url: "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_X%C3%B3m_Chi%E1%BA%BFu.jpg" },
-  /* 20 */ { name: "Wikimedia Commons · trungydang · CC BY 3.0", date: "", url: "https://commons.wikimedia.org/wiki/File:Nha_Tho_Bac_ha,_duong_Ly_Thai_to,ph%C6%B0%E1%BB%9Dng_9,_Qu%E1%BA%ADn_10,_TPHCM,_Vi%E1%BB%87t_Nam_-_panoramio.jpg" },
-  /* 21 */ { name: "Wikimedia Commons · Prof MK · CC BY-SA 4.0", date: "2020-12-27", url: "https://commons.wikimedia.org/wiki/File:Tan_Dinh_Church_27_December_2020.jpg" }
+  /* 6 */ { name: "Google Maps · Lành Hoàng Xuân", date: "2026-12-14", url: "https://www.google.com/maps/search/?api=1&query=Mac+Ty+Nho+Parish+Church" },
+  /* 7 */ { name: "Google Maps · Kimmese", date: "2026-12-14", url: "https://www.google.com/maps/search/?api=1&query=Mac+Ty+Nho+Parish+Church" },
+  /* 8 */ { name: "Google Maps · Hendri Jan", date: "2026-12-14", url: "https://www.google.com/maps/search/?api=1&query=Mac+Ty+Nho+Parish+Church" },
+  /* 9 */ { name: "Google Maps · Nhi Nguyen", date: "2026-12-17", url: "https://www.google.com/maps/search/?api=1&query=Tan+Dinh+Parish+Church" },
+  /* 10 */ { name: "Google Maps · Tuyết Trương", date: "2026-12-16", url: "https://www.google.com/maps/search/?api=1&query=Tan+Dinh+Parish+Church" },
+  /* 11 */ { name: "Google Maps · Van Ha", date: "2026-12-11", url: "https://www.google.com/maps/search/?api=1&query=Binh+Thai+Church+Pham+The+Hien" },
+  /* 12 */ { name: "Google Maps · anne", date: "2026-12-17", url: "https://www.google.com/maps/search/?api=1&query=Song+Vinh+Church" },
+  /* 13 */ { name: "Google Maps · H T D", date: "2026-12-14", url: "https://www.google.com/maps/search/?api=1&query=Song+Vinh+Church" },
+  /* 14 */ { name: "Google Maps · An Nguyen", date: "2026-12-15", url: "https://www.google.com/maps/search/?api=1&query=St.+Paul's+Church+An+Lac+Binh+Tan" },
+  /* 15 */ { name: "Google Maps · Rita Vo", date: "2026-12-13", url: "https://www.google.com/maps/search/?api=1&query=Saint+Dominic's+Parish+Church+Ba+Chuong" },
+  /* 16 */ { name: "Google Maps · Tiến Phương Đinh", date: "2026-12-11", url: "https://www.google.com/maps/search/?api=1&query=Hanh+Thong+Tay+Parish+Church" },
+  /* 17 */ { name: "Google Maps · infinity film", date: "2026-12-17", url: "https://www.google.com/maps/search/?api=1&query=Hop+An+Parish+Church" }
 ];
 
-/* Quận theo địa giới cũ (trước 1/7/2025), vì người đọc vẫn quen gọi vậy.
-   Phường mới chỉ ghi khi nguồn báo có ghi. */
+/* Nhà thờ lớn chưa tìm được ảnh mùa 2026 (sẽ bổ sung khi có). */
+window.PENDING = ["Huyện Sỹ", "Kỳ Đồng", "Thị Nghè", "Cha Tam", "Chợ Quán", "Thánh Jeanne d'Arc", "Xóm Chiếu", "Bình Thuận", "Bắc Hà", "Tân Phú", "Fatima Bình Triệu", "Thủ Đức"];
+
 window.CHURCHES = [
   {
     id: "duc-ba", name: "Nhà thờ Đức Bà", alt: "Vương cung thánh đường Chính tòa Đức Bà Sài Gòn",
@@ -74,195 +71,93 @@ window.CHURCHES = [
       ["https://images2.thanhnien.vn/528068263637045248/2026/12/6/tnw-dsc09551-17965757791031921976367.jpg", "Tiểu cảnh ông già Noel, vườn rau, chuồng thỏ phía ngoài. Ảnh: Phạm Hữu", 4],
       ["https://cdn2.tuoitre.vn/471584752817336320/2026/12/8/base64-17967732255271379887542.jpeg", "Nhiều góc check-in trong khu trang trí. Ảnh: Văn Trung", 5],
       ["https://images2.thanhnien.vn/528068263637045248/2026/12/6/tnw-dsc09501-17965757757701718252763.jpg", "Khu trưng bày heo đất, góc chụp được yêu thích. Ảnh: Phạm Hữu", 4],
-      ["https://cafebiz.cafebizcdn.vn/162123310254002176/2026/12/10/94e03a56f9f979a720e84-1796877709111-17968777093682033307143.jpg", "Các tiểu cảnh bên trong", 3]
+      ["https://cafebiz.cafebizcdn.vn/162123310254002176/2026/12/10/94e03a56f9f979a720e84-1796877709111-17968777093682033307143.jpg", "Các tiểu cảnh bên trong", 3],
+      ["https://lh3.googleusercontent.com/grass-cs/AL4_8Wg_wNQBMpc9eKbegAOzOYc6Uoz9NnAHmxMkAHN65Z2cnmgujcoInTj324SdwGxtbNhvjz98R4mWGyFovag4wQGhO_LCIAn4EmRIayzlZOgTsWwSEgr41p2OpQTB2npLfCQ6xI7FM1xHUg4n", "Cây thông hồng giữa sân, ảnh khách tham quan ~14/12/2026", 7],
+      ["https://lh3.googleusercontent.com/grass-cs/AL4_8WhoGwI-8C7uAdd-I7ZRoN6YGpxf97Hy_eqeIwkjXO19oJg5CF3pJ5P3luZVpwUZh40ax3wFfkq38tCZ-nPuSJmNRyrajOOFQAhkr0crjx0tS8Xfd9T358tYB5P6RheDuK9anvXMCidujhM", "Đèn neon hồng trên lối vào, ~14/12/2026", 6],
+      ["https://lh3.googleusercontent.com/grass-cs/AL4_8WhqPe_skruPT1o5lbr4y_GghuvcencDx7w6FNsPW9VLiSfB7g5AHUSEz4K2MFhd4WZmxvkJHhKZQ1QGZt97FGDSsWhbASnFVt5U256oW03QyTjk-OD4lJeCL03tl7tUnra5nO0I5Y_AfoGJ", "Khung cảnh Giáng sinh ở Mạc Ty Nho, ~14/12/2026", 8],
+      ["https://lh3.googleusercontent.com/grass-cs/AL4_8WiNT1ieQ1fSn3H1BEqRAw3CPRj1tBpLHHOpxh17BU2rX0hxwiC2-2P3L7P7EbSlC6XDYqhvgB31tTlQK0djL6ceRnn4cLmCRgO0ueQXxJJeuq4BQ5ts850ce-nGw0jJ4Sv7VTj1nIWUFPX6", "Sao đèn hồng trên mặt tiền, ~14/12/2026", 6]
     ]
   },
   {
     id: "tan-dinh", name: "Nhà thờ Tân Định", alt: "Nhà thờ Thánh Tâm Chúa Giêsu, \"nhà thờ hồng\"",
     district: "Quận 3", ward: "Phường Xuân Hòa", address: "289 Hai Bà Trưng",
     season: 2026,
-    headline: "Nhà thờ hồng tròn 150 năm, có 3D mapping tối 16/12",
-    deck: "Khánh thành năm 1876, mùa Giáng sinh 2026 trùng dấu mốc 150 năm. Báo chí mới có một ảnh của mùa này; các ảnh còn lại là Noel 2025.",
+    headline: "Nhà thờ hồng tròn 150 năm, dây đèn thả từ tháp chuông",
+    deck: "Khánh thành năm 1876, mùa Giáng sinh 2026 trùng dấu mốc 150 năm, có 3D mapping tối 16/12. Những ngày này dây đèn đỏ thả từ đỉnh tháp chuông xuống sân.",
     photos: [
       ["https://cafebiz.cafebizcdn.vn/162123310254002176/2026/12/10/tandinh-1796877714237-1796877714502454783187.jpg", "Nhà thờ Tân Định hướng tới dấu mốc 150 năm (12/2026)", 3],
-      ["https://cdn2.tuoitre.vn/471584752817336320/2025/12/18/base64-17660650100052103961293.jpeg", "Nhà thờ Tân Định lên đèn, Noel 2025. Ảnh: Văn Trung", 6],
-      ["https://daknong.1cdn.vn/2025/12/24/img_cdc5e5f7.jpg", "Sắc hồng và ánh đèn lung linh, Noel 2025", 8],
-      ["https://cdn2.tuoitre.vn/471584752817336320/2025/12/18/base64-17660650100491983207189.jpeg", "Kiến trúc độc đáo. Ảnh: Văn Trung", 6],
-      ["https://cdn2.tuoitre.vn/471584752817336320/2025/12/18/base64-1766065010111630916489.jpeg", "Khởi công năm 1870, khánh thành năm 1876. Ảnh: Văn Trung", 6],
-      ["https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Tan_Dinh_Church_27_December_2020.jpg/1280px-Tan_Dinh_Church_27_December_2020.jpg", "Nhà thờ Tân Định ngày 27/12/2020", 21]
-    ]
-  },
-  {
-    id: "huyen-sy", name: "Nhà thờ Huyện Sỹ", alt: "Nhà thờ Thánh Philipphê, giáo xứ Chợ Đũi",
-    district: "Quận 1", ward: "Phường Bến Thành", address: "1 Tôn Thất Tùng",
-    season: 2024,
-    headline: "Hang đá cao 10 mét dưới tháp chuông 57 mét",
-    deck: "Ngôi thánh đường tân Gothic ốp đá hoa cương Biên Hòa. Mỗi mùa Noel, sân rộng dựng hang đá khổng lồ, ngôi sao sáng trên đỉnh tháp. Chưa có ảnh báo chí mùa 2026.",
-    photos: [
-      ["https://vcdn1-dulich.vnecdn.net/2024/12/16/IMG-1083-1734320492-2910-1734322047.jpg?w=1020&h=0&q=100&dpr=1&fit=crop&s=VFdugivnkNgw-GME1hyqLA", "Nhà thờ Huyện Sỹ tối 14/12/2024. Ảnh: Hà Phương", 9],
-      ["https://cdn2.tuoitre.vn/471584752817336320/2024/11/28/huyen-sy-17327803267291045009213.jpg", "Hang đá khổng lồ trong sân nhà thờ, 2024. Ảnh: Duy Lê", 10]
-    ]
-  },
-  {
-    id: "ky-dong", name: "Nhà thờ Kỳ Đồng", alt: "Nhà thờ Dòng Chúa Cứu Thế",
-    district: "Quận 3", ward: "Phường Nhiêu Lộc", address: "38 Kỳ Đồng",
-    season: 2024,
-    headline: "Chợ Giáng sinh giữa hàng thông",
-    deck: "Khuôn viên Dòng Chúa Cứu Thế mỗi năm có chợ Giáng sinh nhỏ, đèn kết dọc lối đi. Chưa có ảnh báo chí mùa 2026.",
-    photos: [
-      ["https://vcdn1-dulich.vnecdn.net/2024/12/16/3-4-1734320528-7103-1734322047.jpg?w=1020&h=0&q=100&dpr=1&fit=crop&s=c0Xu_fmzVR3RzSUnu6-kFw", "Một góc chợ Giáng sinh tại nhà thờ Kỳ Đồng, 2024. Ảnh: Hà Phương", 9]
-    ]
-  },
-  {
-    id: "thi-nghe", name: "Nhà thờ Thị Nghè", alt: "Giáo xứ Thị Nghè",
-    district: "Bình Thạnh", ward: "", address: "",
-    season: 2024,
-    headline: "Hang đá lặng lẽ bên kia cầu Thị Nghè",
-    deck: "Không phô trương, giáo xứ dựng hang đá lớn trước sân, người dân dừng lại cầu nguyện mỗi tối. Chưa có ảnh báo chí mùa 2026.",
-    photos: [
-      ["https://vcdn1-dulich.vnecdn.net/2024/12/16/4-3-1734320518-5814-1734322047.jpg?w=1020&h=0&q=100&dpr=1&fit=crop&s=awLYBDsMO0unYhnkds0pqg", "Cầu nguyện trước hang đá Noel tại nhà thờ Thị Nghè, tối 15/12/2024. Ảnh: Hà Phương", 9]
-    ]
-  },
-  {
-    id: "cha-tam", name: "Nhà thờ Cha Tam", alt: "Nhà thờ Thánh Phanxicô Xaviê, Chợ Lớn",
-    district: "Quận 5", ward: "", address: "25 Học Lạc",
-    season: 0,
-    headline: "Nhà thờ mái ngói âm dương giữa lòng Chợ Lớn",
-    deck: "Tháp chuông kiểu phương Tây, mái ngói và cổng tam quan kiểu Á Đông. Chưa tìm được ảnh Noel có ghi nguồn rõ ràng; đây là ảnh kiến trúc có giấy phép tự do.",
-    photos: [
-      ["https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Cha_Tam_Church.jpg/1280px-Cha_Tam_Church.jpg", "Nhà thờ Cha Tam, 2022", 15],
-      ["https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Nh%C3%A0_th%E1%BB%9D_Cha_Tam_%28Ch%E1%BB%A3_L%E1%BB%9Bn%29.jpg/1280px-Nh%C3%A0_th%E1%BB%9D_Cha_Tam_%28Ch%E1%BB%A3_L%E1%BB%9Bn%29.jpg", "Mặt tiền nhà thờ Cha Tam", 16]
-    ]
-  },
-  {
-    id: "cho-quan", name: "Nhà thờ Chợ Quán", alt: "Giáo xứ Chợ Quán",
-    district: "Quận 5", ward: "Phường Chợ Quán", address: "120 Trần Bình Trọng",
-    season: 0,
-    headline: "Một trong những giáo xứ lâu đời nhất Sài Gòn",
-    deck: "Mùa Noel ở đây nổi tiếng náo nhiệt với đèn và hoạt động trong sân. Chưa tìm được ảnh Noel có ghi nguồn rõ ràng; đây là ảnh kiến trúc có giấy phép tự do.",
-    photos: [
-      ["https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Cho_Quan_Parish_Roman_Catholic_Church_%2810018216946%29.jpg/1280px-Cho_Quan_Parish_Roman_Catholic_Church_%2810018216946%29.jpg", "Nhà thờ Chợ Quán", 17],
-      ["https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Goc_chup_ngang_Nha_tho_Cho_Quan_2020.jpg/1280px-Goc_chup_ngang_Nha_tho_Cho_Quan_2020.jpg", "Góc chụp ngang nhà thờ Chợ Quán, 2020", 18]
-    ]
-  },
-  {
-    id: "jeanne-darc", name: "Nhà thờ Thánh Jeanne d'Arc", alt: "Nhà thờ Ngã Sáu Chợ Lớn",
-    district: "Quận 5", ward: "", address: "116A Hùng Vương",
-    season: 2024,
-    headline: "Gothic giữa Chợ Lớn, trang trí xong từ cuối tháng 11",
-    deck: "Tháp chuông cao, cửa kính màu, sân trước dựng hang đá sớm. Chưa có ảnh báo chí mùa 2026.",
-    photos: [
-      ["https://cdn2.tuoitre.vn/471584752817336320/2024/11/28/quan-5-1732780379402602945559.jpg", "Nhà thờ Thánh Jeanne d'Arc cơ bản trang trí xong, 28/11/2024. Ảnh: Duy Lê", 10]
-    ]
-  },
-  {
-    id: "xom-chieu", name: "Nhà thờ Xóm Chiếu", alt: "Giáo xứ Xóm Chiếu",
-    district: "Quận 4", ward: "Phường Xóm Chiếu", address: "",
-    season: 0,
-    headline: "Tháp chuông cao vút bên kia cầu Khánh Hội",
-    deck: "Chưa tìm được ảnh Noel có ghi nguồn rõ ràng; đây là ảnh kiến trúc có giấy phép tự do.",
-    photos: [
-      ["https://upload.wikimedia.org/wikipedia/commons/e/ec/Nh%C3%A0_th%E1%BB%9D_X%C3%B3m_Chi%E1%BA%BFu.jpg", "Nhà thờ Xóm Chiếu, 4/2025", 19]
-    ]
-  },
-  {
-    id: "binh-thai", name: "Nhà thờ Bình Thái", alt: "Giáo xứ Bình Thái, xóm đạo Phạm Thế Hiển",
-    district: "Quận 8", ward: "Phường Bình Đông", address: "Đường Phạm Thế Hiển",
-    season: 2025,
-    headline: "Trái tim xóm đạo lớn nhất thành phố",
-    deck: "Năm giáo xứ nối nhau trên hơn 4 km đường Phạm Thế Hiển. Bình Thái trang trí sớm nhất, từ đầu tháng 11, mặt tiền phủ đèn đa sắc. Chưa có ảnh báo chí mùa 2026.",
-    photos: [
-      ["https://daknong.1cdn.vn/2025/12/24/img_7af37b24.jpg", "Nhà thờ Bình Thái rực rỡ đèn trang trí, Noel 2025", 8],
-      ["https://daknong.1cdn.vn/2025/12/24/img_c12884a1.jpg", "Hang đá được đầu tư tỉ mỉ, Noel 2025", 8],
-      ["https://static-images.vnncdn.net/vps_images_publish/000001/000003/2025/12/23/w-giang-sinh-tphcm-6-1412.jpg?width=0&s=Qn9oUdzDz2NNIjyIW_qZcQ", "Bình Thái nổi bật trên đường Phạm Thế Hiển, Noel 2025", 11],
-      ["https://static-images.vnncdn.net/vps_images_publish/000001/00000Q/2025/12/24/giang-sinh4-30.jpg?width=0&s=HN7PWRjWJgha84_l6UzbhA", "Bình Thái nhìn từ trên cao, Noel 2025", 7],
-      ["https://cdn2.tuoitre.vn/471584752817336320/2024/11/28/z607745744211804a2ff2d2fc3f0f4b877e1d6956a612b-1732780063852232051722.jpg", "Giáo xứ Bình Thái lúc đang trang trí, 11/2024. Ảnh: Duy Lê", 10]
-    ]
-  },
-  {
-    id: "binh-thuan", name: "Nhà thờ Bình Thuận", alt: "Giáo xứ Bình Thuận, xóm đạo Phạm Thế Hiển",
-    district: "Quận 8", ward: "Phường Bình Đông", address: "Đường Phạm Thế Hiển",
-    season: 2024,
-    headline: "Ô kính màu trong lòng xóm đạo",
-    deck: "Một trong năm giáo xứ liền kề trên đường Phạm Thế Hiển. Chưa có ảnh báo chí mùa 2026.",
-    photos: [
-      ["https://vcdn1-dulich.vnecdn.net/2024/12/16/z6134855813011-ca0cee550e006f2-7084-5577-1734322534.jpg?w=1020&h=0&q=100&dpr=1&fit=crop&s=lofgxAPa0RXR0FQEinKFfA", "Ô cửa kính màu bên trong nhà thờ Bình Thuận, 12/2024. Ảnh: Ngọc Loan", 9]
-    ]
-  },
-  {
-    id: "bac-ha", name: "Nhà thờ Bắc Hà", alt: "Giáo xứ Bắc Hà",
-    district: "Quận 10", ward: "", address: "Đường Lý Thái Tổ",
-    season: 0,
-    headline: "Thánh đường của người Bắc di cư trên đường Lý Thái Tổ",
-    deck: "Chưa tìm được ảnh Noel có ghi nguồn rõ ràng; đây là ảnh kiến trúc có giấy phép tự do.",
-    photos: [
-      ["https://commons.wikimedia.org/wiki/Special:FilePath/Nha_Tho_Bac_ha,_duong_Ly_Thai_to,ph%C6%B0%E1%BB%9Dng_9,_Qu%E1%BA%ADn_10,_TPHCM,_Vi%E1%BB%87t_Nam_-_panoramio.jpg?width=1280", "Nhà thờ Bắc Hà, đường Lý Thái Tổ", 20]
-    ]
-  },
-  {
-    id: "thanh-phaolo", name: "Nhà thờ Thánh Phaolô", alt: "\"Nhà thờ đá\"",
-    district: "Bình Tân", ward: "Phường An Lạc", address: "",
-    season: 2025,
-    headline: "Nhà thờ đá với cây thông 25 mét",
-    deck: "Đài Đức Mẹ xếp từ những khối đá lớn làm nên tên gọi \"nhà thờ đá\". Noel 2025 trang trí sớm vì là Năm Thánh, giữa sân là cây thông cao khoảng 25 m. Chưa có ảnh báo chí mùa 2026.",
-    photos: [
-      ["https://daknong.1cdn.vn/2025/12/24/img_daebdfd2.jpg", "Cây thông cao 25 m là tâm điểm của giáo xứ, Noel 2025", 8],
-      ["https://daknong.1cdn.vn/2025/12/24/img_e992a049.jpg", "Nhà thờ Thánh Phaolô trang hoàng lộng lẫy, Noel 2025", 8],
-      ["https://static-images.vnncdn.net/vps_images_publish/000001/00000Q/2025/12/24/giang-sinh2-28.jpg?width=0&s=tsowUezcaA4HdfUrPIRvbA", "Đài Đức Mẹ bằng đá, ánh sáng nghệ thuật, Noel 2025", 7],
-      ["https://daknong.1cdn.vn/2025/12/24/img_c0be8c2f.jpg", "Tiểu cảnh Kinh Thánh trong khuôn viên, Noel 2025", 8]
-    ]
-  },
-  {
-    id: "tan-phu", name: "Nhà thờ Tân Phú", alt: "Xóm đạo Tân Phú",
-    district: "Tân Phú", ward: "", address: "",
-    season: 2025,
-    headline: "Xóm đạo sáng lại sau một mùa đìu hiu",
-    deck: "Noel 2025, hẻm phố quanh nhà thờ chăng đèn kín lối, nhà nhà dựng hang đá trước cửa. Chưa có ảnh báo chí mùa 2026.",
-    photos: [
-      ["https://nld.mediacdn.vn/291774122806476800/2025/12/24/dsc09116-1766553693216938827332.jpg", "Không khí Giáng sinh quanh nhà thờ Tân Phú, Noel 2025", 13],
-      ["https://nld.mediacdn.vn/291774122806476800/2025/12/24/dsc09156-176655369322177623030.jpg", "Một gia đình tự làm hang đá trước nhà, Noel 2025", 13]
-    ]
-  },
-  {
-    id: "fatima", name: "Nhà thờ Fatima Bình Triệu", alt: "Trung tâm hành hương Đức Mẹ Fatima",
-    district: "TP Thủ Đức", ward: "Phường Hiệp Bình", address: "",
-    season: 2025,
-    headline: "Bóng dáng Đức Bà bên dòng sông Sài Gòn",
-    deck: "Gothic pha nét hiện đại, hai tháp chuông soi bóng xuống sông. Ánh sáng nghệ thuật vừa đủ, yên tĩnh hơn khu trung tâm. Chưa có ảnh báo chí mùa 2026.",
-    photos: [
-      ["https://cdn2.tuoitre.vn/471584752817336320/2025/12/18/base64-17660650101911627585681.jpeg", "Fatima Bình Triệu mang dáng dấp nhà thờ Đức Bà, Noel 2025. Ảnh: Văn Trung", 6],
-      ["https://daknong.1cdn.vn/2025/12/24/img_8e0e890d.jpg", "Kiến trúc Gothic hiện đại nhìn từ trên cao, Noel 2025", 8],
-      ["https://cdn2.tuoitre.vn/471584752817336320/2025/12/18/base64-17660650102551181310810.jpeg", "Nhà thờ nằm cạnh sông Sài Gòn. Ảnh: Văn Trung", 6],
-      ["https://cdn2.tuoitre.vn/471584752817336320/2025/12/18/base64-17660650102901714559944.jpeg", "Chiếu sáng tạo điểm nhấn về đêm. Ảnh: Văn Trung", 6],
-      ["https://cdn2.tuoitre.vn/471584752817336320/2025/12/18/base64-17660650102201346387435.jpeg", "Trung tâm hành hương thu hút du khách. Ảnh: Văn Trung", 6]
-    ]
-  },
-  {
-    id: "thu-duc", name: "Nhà thờ Thủ Đức", alt: "Giáo xứ Thủ Đức",
-    district: "TP Thủ Đức", ward: "Phường Thủ Đức", address: "Đường Võ Văn Ngân",
-    season: 2020,
-    headline: "Nhà thờ lâu đời nhất vùng Thủ Đức",
-    deck: "Xây năm 1889, quả chuông đúc từ 1878. Mỗi Noel sân có hang đá cao khoảng 4 m. Ảnh mùa Noel 2020, chưa có ảnh báo chí mùa 2026.",
-    photos: [
-      ["https://vcdn1-vnexpress.vnecdn.net/2020/12/22/nha-tho-thu-du-c2-1608617869.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=t8u3fc7qd7xGlVWhmu2u6A", "Toàn cảnh nhà thờ Thủ Đức dịp Giáng sinh 2020. Ảnh: Quỳnh Trần", 12],
-      ["https://vcdn1-vnexpress.vnecdn.net/2020/12/22/nha-tho-thu-du-c10-1608617872.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=dJnUuITMSHaHMB7BOirX8Q", "Hang đá cao khoảng 4 m trong khuôn viên. Ảnh: Quỳnh Trần", 12],
-      ["https://vcdn1-vnexpress.vnecdn.net/2020/12/22/nha-tho-thu-du-c3-1608617870.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=kTdF5QgjtSvt7iX8i4jTiw", "Buổi tối, người dân tới chụp ảnh với hang đá. Ảnh: Quỳnh Trần", 12],
-      ["https://vcdn1-vnexpress.vnecdn.net/2020/12/22/nha-tho-thu-du-c1-1608617861.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=RKLItBFo9eTgr8MUe6T-JA", "Mặt tiền nhà thờ xây năm 1889. Ảnh: Quỳnh Trần", 12]
+      ["https://lh3.googleusercontent.com/grass-cs/AL4_8WgRog4Z7l1gTox_x-Qul2utqFJSfzKcJNkKh0zmKFmctemULCaln0a8_sXcf0ct2skIhO_RYUSYgrr5hvwRltALP8XeeIi5To1SQqqcHNm4DtH8IJjagT-A66NBCUQCNi4jZYrMNYIC4Ghi", "Tân Định lên đèn, ảnh khách tham quan ~16/12/2026", 10],
+      ["https://lh3.googleusercontent.com/grass-cs/AL4_8WhNoSXdsd4J-qtOMpp9xpvuKQGTI_gimrFU3POW4rJNEDB40CHsRLlTEqdFAQ8yfjFEJ_CulvdJwJUH-q6qsiljP_zzdatWWnPALqtjKP0sfQMg8tcVM3D6aBUIWMhJbnAUNHRWqKvaaqM", "Dây đèn thả từ tháp chuông nhìn từ đường Hai Bà Trưng, ~16/12/2026", 10],
+      ["https://lh3.googleusercontent.com/grass-cs/AL4_8WiK7RDpRgMpsFaQZ-POUCBpy8ZL2QFJ1YQ131yRCzL0nvm6CBUZ2OoS8d-LBZxerfOyEC2ASLoZG50H7G1gl83S6ceeulcsRwP9x-Y3h2o3rbP7DAPbFJTeHiDYGemxEwAvQ7GY552pfx_3", "Mặt tiền nhà thờ hồng lấp lánh đèn, ~17/12/2026", 9]
     ]
   },
   {
     id: "song-vinh", name: "Nhà thờ Song Vĩnh", alt: "Giáo xứ Song Vĩnh",
     district: "Bà Rịa – Vũng Tàu cũ", ward: "Phường Tân Phước", address: "Quốc lộ 51",
-    season: 2025,
-    headline: "Cung điện Gothic trên quốc lộ 51",
-    deck: "Khánh thành cuối năm 2022, nay thuộc TP.HCM sau sáp nhập. Mỗi đêm Noel cả ngàn người tới chụp ảnh dưới đường hầm ánh sáng. Chưa có ảnh báo chí mùa 2026.",
+    season: 2026,
+    headline: "Cung điện Gothic lên đèn, chữ EMMANUEL rực sáng",
+    deck: "Khánh thành cuối năm 2022, nay thuộc TP.HCM sau sáp nhập. Mùa Noel 2026 sân trước kết đèn hình cây cọ và dòng chữ EMMANUEL, cờ dây giăng từ hai tháp chuông.",
     photos: [
-      ["https://cdn2.tuoitre.vn/471584752817336320/2025/12/18/base64-17660650104041470000731.jpeg", "Song Vĩnh lung linh trong ánh đèn, Noel 2025. Ảnh: Văn Trung", 6],
-      ["https://static-images.vnncdn.net/vps_images_publish/000001/00000Q/2025/12/24/giang-sinh9-1544.jpg?width=0&s=WnY1CRtv7O46LepoacZspA", "Song Vĩnh nhìn từ trên cao, Noel 2025", 14],
-      ["https://cdn2.tuoitre.vn/471584752817336320/2025/12/18/base64-1766065010440339863710.jpeg", "Đông người check-in mỗi tối. Ảnh: Văn Trung", 6],
-      ["https://static-images.vnncdn.net/vps_images_publish/000001/00000Q/2025/12/24/giang-sinh10-1545.jpg?width=0&s=Rq5QFQBTsb5KcPhy0PV7fQ", "Hai tháp chuông và sân trước, Noel 2025", 14],
-      ["https://cdn2.tuoitre.vn/471584752817336320/2025/12/18/base64-1766065010479330919531.jpeg", "Nhà thờ khánh thành cuối năm 2022. Ảnh: Văn Trung", 6],
-      ["https://cdn2.tuoitre.vn/471584752817336320/2025/12/18/base64-1766065010525715796558.jpeg", "Một trong những nhà thờ đẹp nhất vùng Bà Rịa – Vũng Tàu cũ. Ảnh: Văn Trung", 6]
+      ["https://lh3.googleusercontent.com/grass-cs/AL4_8Wj4n3krOWe4R8brsWVtOm-LSBdz89x80pmwceqdD5qN8e0Hr9N1tc7tDSfZEUGxOrIBJYFxBdueBQB9FrPMyAm6hvQaGrpwUfvUWPNOIMaqZutG2YF3xypjUTEJEjGwNbge-1X9LzRvtTjY", "Song Vĩnh lên đèn, ảnh khách du lịch ~17/12/2026", 12],
+      ["https://lh3.googleusercontent.com/grass-cs/AL4_8Wi2Jyj_C9r4i_OnuIH7xVnxsAKLizvp4_Jm3Crp3mkfpSyzyFaqyY7k_yx9WqsX9uh3fucxs8EEA4Wiek_0lfizvcHNiu45RbG7hDlQi0wL0KVNbFtcU58PPOPxOiWJ3dHPOzidScRDqX2Y", "Dòng chữ EMMANUEL giữa sân, ~17/12/2026", 12],
+      ["https://lh3.googleusercontent.com/grass-cs/AL4_8WgQsOJUT4FuK9nrIuSdfDkYOCvixTzlPpx3ICQ3llfr7Ao6F_nf43m-7__STK03kddQXkwt32KV_Ec2cWRYNQHZ40CXRVzXjYht3tCZUmLY9-Hb_5fNXpdyQJSU_fdqm0qL0cSLx_6pXE4", "Tháp chuông và cờ dây, ~17/12/2026", 12],
+      ["https://lh3.googleusercontent.com/grass-cs/AL4_8WgEpR3Qg-R7m81JrxDdmeJikRPG1Zddzk4hSwKfz6vAunK2iBtOoFnRkNhfs1z2Jz1ZEgqhPmZSM9IO91Pi4MDNBd4sfedNK-7iUGgtoODH7JBO8OqVhSceub994QBhru3v7xpkuZLo09ND", "Mặt tiền về đêm, ~14/12/2026", 13],
+      ["https://lh3.googleusercontent.com/grass-cs/AL4_8Wj8DaqBH8ouTq_VF7IthMtHIUJCpQEXXMAr5TQBdnza_EbjcZV4ARLKwolcfKCouICHaK6i0mmmn2HLZ_YK1nrgxjY4yhZYuWgNSdPwhUzefI-R6cM7lnljkWuue0PPjPwNhYQafKr1clBB", "Đèn dây trên nền trời đêm, ~17/12/2026", 12]
+    ]
+  },
+  {
+    id: "binh-thai", name: "Nhà thờ Bình Thái", alt: "Giáo xứ Bình Thái, xóm đạo Phạm Thế Hiển",
+    district: "Quận 8", ward: "Phường Bình Đông", address: "Đường Phạm Thế Hiển",
+    season: 2026,
+    headline: "Ông già Noel leo vách hang đá khổng lồ",
+    deck: "Nhà thờ lớn nhất trên đường Phạm Thế Hiển, nơi năm giáo xứ nối nhau thành xóm đạo dài hơn 4 km. Hang đá \"Giáo xứ Bình Thái mừng Chúa Giáng Sinh\" đã lên đèn từ giữa tháng 12.",
+    photos: [
+      ["https://lh3.googleusercontent.com/grass-cs/AL4_8WglvWFHxL0lDjDmxUc0d2uujeacMYjGeT2VrEf_PjE5T1eSTFLg2D-TebrHeVheaCuXJC8jtLthFMo6p7YS1NIQOZN2IQxM3ic-mltE9T_DzZsW2ybsxYTA8fITBJQ8xWutewY-hCR4yTBu", "Hang đá Giáo xứ Bình Thái lên đèn, ảnh người dùng ~11/12/2026", 11],
+      ["https://lh3.googleusercontent.com/grass-cs/AL4_8Wggf9AWD2iqzeYZbdfpxQ4tmJgHAVBU7B8B1rk0Zer9nxQmfthwAZEvanstpLP97mSDwsuhUn5Mu0llSeG6gGXEcOMPu7vfIEEj1RzTWzATCb2aIe4reAKo048wwAmmsvE_LD1RaH515KvV", "Mặt tiền nhà thờ về đêm, ~11/12/2026", 11],
+      ["https://lh3.googleusercontent.com/grass-cs/AL4_8Whg_PnvhADwKHV2i-ZXqu96sAwxCkpaedpoOU1VTERs2Z_EPD-pNtW5q8SRqhz5TIfJmTHKaTtXxTD-Nl0Ke5szem4EPt1Rpk60pBtpxiQ5ALCHefHCazmUpvQ26ZrME9aKcN6A225HrLZo", "Ông già Noel leo vách hang đá, ~11/12/2026", 11]
+    ]
+  },
+  {
+    id: "thanh-phaolo", name: "Nhà thờ Thánh Phaolô", alt: "\"Nhà thờ đá\"",
+    district: "Bình Tân", ward: "Phường An Lạc", address: "",
+    season: 2026,
+    headline: "Cây thông đèn cao vút và hang đá lung linh",
+    deck: "Đài Đức Mẹ xếp từ những khối đá lớn làm nên tên gọi \"nhà thờ đá\". Mùa Noel 2026, giữa sân là cây thông phủ kín đèn nhiều màu.",
+    photos: [
+      ["https://lh3.googleusercontent.com/grass-cs/AL4_8Wg-nUVlIvmuu5dlCz2zS3njqemeJK-99VAptDnRDHui1kpb5TTGBfxM3hNrSMyzRp-cr_knh6lGCIaIm8xrZQd9qyv7hO1-0_ECteVfedwHHhkW9pfGHhckGWVqYhcPeVZhwkzQmqXqfREO", "Cây thông đèn giữa sân, ảnh người dùng ~15/12/2026", 14],
+      ["https://lh3.googleusercontent.com/grass-cs/AL4_8Wg7sYRZ4SQvACHSCzcz_lLD8Y-myb1tPtofAHsp_OEbDru_shBX74IB8_zFbtrqeIkm677yte6yggcfG6UnbKtCRHEnxs46JwYr2cL7hLiG7QWayaJQ-UKpbkojQvhzyfiH_VXQP-RM18UO", "Hang đá và tượng Giáng sinh, ~15/12/2026", 14]
+    ]
+  },
+  {
+    id: "ba-chuong", name: "Nhà thờ Ba Chuông", alt: "Nhà thờ Thánh Đa Minh",
+    district: "Phú Nhuận", ward: "", address: "",
+    season: 2026,
+    headline: "Làng Bêlem thu nhỏ lên đèn",
+    deck: "Sân nhà thờ dựng cả một ngôi làng Bêlem với những mái nhà nhỏ, cây thông và đèn xanh tím.",
+    photos: [
+      ["https://lh3.googleusercontent.com/grass-cs/AL4_8WgXmppR7iQkaTEOs9vStj5T1f6ANrbvCTvmKE15zthmbeCNQOdyUHpToCExvWUR0a7fvom_8kej7-S6Olh3Jfsn5vpbqz7zeYxjz4UKksDp9zEmAFRI-i6rmfpMLCgrRBe6TlIzwXOo2sI", "Làng Bêlem thu nhỏ trong sân, ảnh người dùng ~13/12/2026", 15],
+      ["https://lh3.googleusercontent.com/grass-cs/AL4_8WiTbc7K6YCAJwzzZ_giwRp_YccdPRiRK9z79CIaDKZZsxK_oq6bvGjio3uNwh-52_6ZLA5baMK7abf4CPPXKWBGZyVAKmI1t4TnYL42eDu8xoyQQmLirHpltUQfBLYjg_m3U6NZL2r1pEKN", "Những mái nhà nhỏ và cây thông lên đèn, ~13/12/2026", 15]
+    ]
+  },
+  {
+    id: "hanh-thong-tay", name: "Nhà thờ Hạnh Thông Tây", alt: "Giáo xứ Hạnh Thông Tây",
+    district: "Gò Vấp", ward: "", address: "",
+    season: 2026,
+    headline: "Khuôn viên rợp bóng cây, đêm về đèn màu",
+    deck: "Khuôn viên rộng, nhiều cây xanh, có hai nhà thờ. Mùa Noel 2026 sân trước kết những cây đèn xanh, hồng, tím.",
+    photos: [
+      ["https://lh3.googleusercontent.com/grass-cs/AL4_8WhN0z_TWSqyVnZ50ENIldCydT2HCSppkz1s-jmT16f_OR57hcTuxHTkEGIz9VcLz415sFzTGE6gOAEDhj5UrkokI1V8dRRbxZnY9ZblOH4E0evGmlSrbszQvk3wEqr0sgs0gAj71gcz-Gjm", "Cây đèn màu trong sân, ảnh người dùng ~11/12/2026", 16],
+      ["https://lh3.googleusercontent.com/grass-cs/AL4_8WgsnIHZPzNC2RV8t7BYcRjB1u204hudhGdU-XI0jh5tXtR2q7DH20C0UXfzgbCHpUoXoXGc5JIF0W1wwpD166ojhNcQZHDpLBLFabyj94X4dxiqYi8gaicZevLjvHViqLsJYUqRWy4evmM", "Khuôn viên nhà thờ về đêm, ~11/12/2026", 16]
+    ]
+  },
+  {
+    id: "hop-an", name: "Nhà thờ Hợp An", alt: "Giáo xứ Hợp An, xóm đạo Gò Vấp",
+    district: "Gò Vấp", ward: "Phường An Hội Đông", address: "Đường Phạm Văn Chiêu",
+    season: 2026,
+    headline: "Rừng thông đèn giữa xóm đạo Gò Vấp",
+    deck: "Một trong những nhà thờ trang trí hoành tráng nhất xóm đạo Gò Vấp. Gửi xe 5.000 đồng rồi vào sân thoải mái chụp ảnh.",
+    photos: [
+      ["https://lh3.googleusercontent.com/grass-cs/AL4_8Wh_S3FWwmNgdG7JlCqfyMSNjA5W4GwpKNag6VLEL1TSxuUHOX2shVCGOJnjiP2Sw-xBpngQrDRCoWzrhet5Cs2uuGYCl1aAbRk-I4fQb12Cyh1jVD131_yYxiIsZfQ0GDJOxNPmMtWML7Tf", "Sân nhà thờ Hợp An đông khách, ảnh người dùng ~17/12/2026", 17]
     ]
   }
 ];
